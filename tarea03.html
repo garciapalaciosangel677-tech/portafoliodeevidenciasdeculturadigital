@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Guía HTML5 — Cultura Digital 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --rojo: #e10600;
+      --rojo-oscuro: #8b0000;
+      --negro: #0a0a0a;
+      --gris-oscuro: #111111;
+      --gris-medio: #1c1c1c;
+      --gris-claro: #2a2a2a;
+      --plateado: #c0c0c0;
+      --oro: #ffd700;
+      --blanco: #f0f0f0;
+      --hueso: #f5f0e8;
+      --naranja: #e34c26;
+      --naranja2: #f16529;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Rajdhani', sans-serif; background: var(--negro); color: var(--blanco); overflow-x: hidden; }
+
+    /* ── LÍNEAS ANIMADAS ── */
+    .track-lines { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+    .track-line { position: absolute; height: 1px; background: linear-gradient(90deg, transparent, rgba(227,76,38,.18), transparent); animation: sweep 4.5s linear infinite; opacity: 0; }
+    .track-line:nth-child(1) { top: 20%; animation-delay: 0s; }
+    .track-line:nth-child(2) { top: 44%; animation-delay: 1.5s; }
+    .track-line:nth-child(3) { top: 67%; animation-delay: 3s; }
+    .track-line:nth-child(4) { top: 85%; animation-delay: 0.8s; }
+    @keyframes sweep { 0%{transform:translateX(-100%);opacity:0;width:100%} 10%{opacity:1} 90%{opacity:1} 100%{transform:translateX(100%);opacity:0} }
+
+    /* ── NAV ── */
+    .nav-back {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; padding: 0 28px; height: 48px;
+      background: rgba(10,10,10,.95); border-bottom: 1px solid rgba(227,76,38,.3);
+      backdrop-filter: blur(10px); gap: 18px;
+    }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 8px; color: var(--blanco);
+      text-decoration: none; font-family: 'Orbitron', monospace; font-size: .58rem;
+      font-weight: 700; letter-spacing: .15em; text-transform: uppercase;
+      padding: 6px 18px 6px 12px; border: 1px solid rgba(227,76,38,.5);
+      background: rgba(227,76,38,.08);
+      clip-path: polygon(10px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);
+      transition: background .2s, transform .15s;
+    }
+    .back-btn:hover { background: var(--naranja); border-color: var(--naranja); transform: translateX(-2px); }
+    .back-btn svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; transition: transform .2s; }
+    .back-btn:hover svg { transform: translateX(-3px); }
+    .nav-breadcrumb { font-family: 'Orbitron', monospace; font-size: .52rem; color: rgba(255,255,255,.35); letter-spacing: .12em; text-transform: uppercase; }
+    .nav-breadcrumb .sep { color: var(--naranja); margin: 0 6px; }
+    .nav-breadcrumb .current { color: var(--plateado); }
+    .nav-lap { margin-left: auto; font-family: 'Orbitron', monospace; font-size: .52rem; color: var(--naranja); letter-spacing: .15em; }
+
+    /* ══════════════════════════════════
+       HERO — portada diferenciada
+       Tema: terminal/código naranja HTML
+    ══════════════════════════════════ */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding-top: 48px; overflow: hidden; z-index: 1;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 75% 40%, rgba(227,76,38,.14) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 50% at 20% 75%, rgba(241,101,41,.06) 0%, transparent 55%),
+        linear-gradient(160deg, #0a0500 0%, #100800 50%, #0a0500 100%);
+    }
+    /* Patrón de código en el fondo */
+    .hero-grid-bg {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(227,76,38,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(227,76,38,.035) 1px, transparent 1px);
+      background-size: 36px 36px; pointer-events: none;
+    }
+    .hero-stripe { position: absolute; top: 0; right: 0; width: 4px; height: 100%; background: linear-gradient(180deg, var(--naranja), transparent); }
+    .hero-num-bg {
+      position: absolute; bottom: -30px; right: 10px;
+      font-family: 'Orbitron', monospace; font-size: 22vw; font-weight: 900;
+      color: transparent; -webkit-text-stroke: 1px rgba(227,76,38,.05);
+      user-select: none; pointer-events: none; line-height: 1; z-index: 0;
+    }
+
+    /* Panel izquierdo */
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 80px 50px 80px 64px; position: relative; z-index: 2;
+    }
+    .hero-tag { font-family: 'Orbitron', monospace; font-size: .55rem; letter-spacing: .35em; text-transform: uppercase; color: var(--naranja); margin-bottom: 10px; display: flex; align-items: center; gap: 10px; animation: fadeUp .5s ease both; }
+    .hero-tag::before { content: ''; width: 24px; height: 1px; background: var(--naranja); }
+    .hero-tarea-label { font-family: 'Orbitron', monospace; font-size: .6rem; letter-spacing: .3em; text-transform: uppercase; color: rgba(255,255,255,.3); margin-bottom: 18px; animation: fadeUp .55s .05s ease both; }
+    .hero-title { font-family: 'Orbitron', monospace; font-size: clamp(1.8rem, 4.5vw, 3.8rem); font-weight: 900; line-height: 1; color: var(--blanco); text-shadow: 0 0 60px rgba(227,76,38,.3); animation: fadeUp .6s .1s ease both; margin-bottom: 4px; }
+    .hero-title-accent { font-family: 'Orbitron', monospace; font-size: clamp(.9rem, 2vw, 1.5rem); font-weight: 700; color: var(--naranja); letter-spacing: .08em; animation: fadeUp .6s .15s ease both; margin-bottom: 28px; }
+    .hero-divider { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; animation: fadeUp .6s .18s ease both; }
+    .hero-divider-line { height: 2px; width: 50px; background: linear-gradient(90deg, var(--naranja), transparent); }
+    .hero-divider-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--naranja); }
+    .hero-lede { font-size: 1rem; line-height: 1.7; color: rgba(240,240,240,.7); font-weight: 300; max-width: 420px; margin-bottom: 36px; animation: fadeUp .65s .22s ease both; }
+    .hero-stats { display: flex; gap: 28px; flex-wrap: wrap; animation: fadeUp .7s .28s ease both; }
+    .stat-item { display: flex; flex-direction: column; gap: 2px; }
+    .stat-num { font-family: 'Orbitron', monospace; font-size: 1.6rem; font-weight: 900; color: var(--naranja); line-height: 1; }
+    .stat-label { font-family: 'Orbitron', monospace; font-size: .5rem; letter-spacing: .15em; text-transform: uppercase; color: rgba(255,255,255,.35); }
+    .stat-sep { width: 1px; background: rgba(255,255,255,.1); align-self: stretch; }
+
+    /* Panel derecho — terminal HTML */
+    .hero-right { display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; padding: 60px 40px; }
+
+    .terminal-card {
+      width: 360px;
+      background: #0d0d0d;
+      border: 1px solid rgba(227,76,38,.3);
+      border-top: 3px solid var(--naranja);
+      box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 40px rgba(227,76,38,.08);
+      animation: fadeUp .8s .3s ease both;
+    }
+    .terminal-header {
+      background: #1a1a1a;
+      padding: 10px 16px;
+      display: flex; align-items: center; gap: 8px;
+      border-bottom: 1px solid rgba(227,76,38,.2);
+    }
+    .t-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .t-dot-r { background: #ff5f57; }
+    .t-dot-y { background: #febc2e; }
+    .t-dot-g { background: #28c840; }
+    .terminal-title { margin-left: 8px; font-family: 'Share Tech Mono', monospace; font-size: .7rem; color: rgba(255,255,255,.35); letter-spacing: .08em; }
+    .terminal-body { padding: 20px 20px 24px; font-family: 'Share Tech Mono', monospace; font-size: .78rem; line-height: 1.8; }
+
+    /* Colores sintaxis */
+    .ck { color: #e06c75; }   /* keyword/tag */
+    .ca { color: #e5c07b; }   /* atributo */
+    .cs { color: #98c379; }   /* string */
+    .cc { color: #5c6370; font-style: italic; } /* comment */
+    .ct { color: #e06c75; }   /* tag */
+    .cn { color: #d19a66; }   /* número */
+    .cp { color: #c678dd; }   /* propiedad */
+    .cw { color: #abb2bf; }   /* normal */
+
+    /* Cursor parpadeante */
+    .cursor { display: inline-block; width: 8px; height: 14px; background: var(--naranja); animation: blink .8s step-end infinite; vertical-align: middle; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    /* Badge en la terminal */
+    .terminal-badge {
+      margin: 12px 20px 0;
+      padding: 8px 14px;
+      background: rgba(227,76,38,.1);
+      border-left: 2px solid var(--naranja);
+      font-family: 'Orbitron', monospace;
+      font-size: .52rem; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--naranja);
+    }
+
+    /* ══════════════════════════════════
+       CONTENIDO DEL ARTÍCULO
+    ══════════════════════════════════ */
+    .article-body { position: relative; z-index: 1; background: var(--gris-oscuro); padding: 70px 20px; }
+    .article-inner { max-width: 900px; margin: 0 auto; }
+
+    /* Separadores */
+    .section-header { display: flex; align-items: center; gap: 16px; margin-bottom: 30px; margin-top: 52px; }
+    .section-header:first-child { margin-top: 0; }
+    .section-header::before { content: ''; flex: 0 0 32px; height: 2px; background: var(--naranja); }
+    .section-header::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--naranja), transparent); }
+    .section-header h2 { font-family: 'Orbitron', monospace; font-size: clamp(.8rem, 2vw, 1rem); font-weight: 700; color: var(--blanco); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+    .section-header h2 span { color: var(--naranja); }
+
+    /* Texto */
+    .article-text { font-size: 1rem; line-height: 1.8; color: rgba(240,240,240,.75); font-weight: 300; margin-bottom: 20px; }
+    .article-text strong { color: var(--blanco); font-weight: 600; }
+    .article-text .hl { color: var(--naranja); font-weight: 600; }
+
+    /* Cita */
+    .pull-quote { margin: 36px 0; padding: 24px 28px; border-left: 3px solid var(--naranja); background: rgba(227,76,38,.06); position: relative; }
+    .pull-quote::before { content: '"'; position: absolute; top: -8px; left: 18px; font-family: 'Orbitron', monospace; font-size: 3.5rem; color: rgba(227,76,38,.2); line-height: 1; }
+    .pull-quote p { font-family: 'Orbitron', monospace; font-size: .85rem; font-weight: 400; color: var(--blanco); letter-spacing: .04em; line-height: 1.6; }
+    .pull-quote cite { display: block; margin-top: 8px; font-size: .7rem; color: var(--naranja); letter-spacing: .12em; text-transform: uppercase; font-style: normal; font-weight: 300; }
+
+    /* ── ETIQUETAS en cards ── */
+    .etiquetas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin: 28px 0; }
+
+    .etiqueta-card {
+      background: var(--gris-medio); border: 1px solid rgba(227,76,38,.15);
+      border-left: 3px solid var(--naranja);
+      overflow: hidden; transition: transform .2s, box-shadow .2s;
+    }
+    .etiqueta-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+
+    .etiqueta-header { padding: 14px 16px 10px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,.05); }
+    .etiqueta-tag-preview {
+      font-family: 'Share Tech Mono', monospace; font-size: .75rem;
+      background: rgba(227,76,38,.15); border: 1px solid rgba(227,76,38,.3);
+      color: var(--naranja); padding: 3px 10px; border-radius: 2px;
+      white-space: nowrap;
+    }
+    .etiqueta-name { font-family: 'Orbitron', monospace; font-size: .72rem; font-weight: 700; color: var(--blanco); }
+    .etiqueta-cat { font-family: 'Orbitron', monospace; font-size: .48rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.3); margin-left: auto; white-space: nowrap; }
+
+    .etiqueta-body { padding: 12px 16px 14px; }
+    .etiqueta-desc { font-size: .85rem; color: var(--plateado); line-height: 1.5; font-weight: 300; margin-bottom: 10px; }
+
+    /* Mini bloque de código dentro de card */
+    .mini-code { background: #0a0a0a; padding: 10px 12px; font-family: 'Share Tech Mono', monospace; font-size: .72rem; line-height: 1.6; color: #abb2bf; border-top: 1px solid rgba(255,255,255,.05); }
+
+    /* ── BLOQUE DE CÓDIGO GRANDE ── */
+    .code-block-wrap { margin: 28px 0; }
+    .code-block-label { background: rgba(227,76,38,.12); border-top: 1px solid rgba(227,76,38,.25); border-left: 1px solid rgba(227,76,38,.25); border-right: 1px solid rgba(227,76,38,.25); padding: 7px 16px; display: flex; align-items: center; gap: 10px; }
+    .code-block-label span { font-family: 'Orbitron', monospace; font-size: .5rem; letter-spacing: .15em; text-transform: uppercase; color: var(--naranja); }
+    .code-block-label .dots { display: flex; gap: 5px; margin-left: auto; }
+    .code-block-label .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dot-r { background: #ff5f57; } .dot-y { background: #febc2e; } .dot-g { background: #28c840; }
+    pre.code-block { background: #0d0d0d; border: 1px solid rgba(227,76,38,.2); border-top: none; padding: 20px 22px; overflow-x: auto; font-family: 'Share Tech Mono', monospace; font-size: .8rem; line-height: 1.8; color: #abb2bf; margin: 0; }
+
+    /* ── TABLA DE ATRIBUTOS ── */
+    .tabla-wrap { overflow-x: auto; margin: 28px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+    thead tr { background: rgba(227,76,38,.12); border-bottom: 2px solid var(--naranja); }
+    thead th { font-family: 'Orbitron', monospace; font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; color: var(--blanco); padding: 12px 16px; text-align: left; font-weight: 700; }
+    tbody tr { border-bottom: 1px solid rgba(255,255,255,.05); transition: background .15s; }
+    tbody tr:hover { background: rgba(255,255,255,.03); }
+    tbody td { padding: 10px 16px; color: var(--plateado); font-weight: 300; vertical-align: top; }
+    tbody td:first-child { font-family: 'Share Tech Mono', monospace; font-size: .78rem; color: var(--naranja); }
+    tbody td:nth-child(2) { font-family: 'Share Tech Mono', monospace; font-size: .78rem; color: #98c379; }
+
+    /* ── TIPS / ALERTAS ── */
+    .tip-box { margin: 24px 0; padding: 16px 20px; display: flex; gap: 14px; align-items: flex-start; }
+    .tip-box.tip { background: rgba(40,200,64,.07); border-left: 3px solid #28c840; }
+    .tip-box.warn { background: rgba(254,188,46,.07); border-left: 3px solid #febc2e; }
+    .tip-box.info { background: rgba(227,76,38,.07); border-left: 3px solid var(--naranja); }
+    .tip-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+    .tip-content p { font-size: .9rem; color: rgba(240,240,240,.75); line-height: 1.6; font-weight: 300; }
+    .tip-content strong { color: var(--blanco); font-weight: 600; }
+    .tip-title { font-family: 'Orbitron', monospace; font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 5px; }
+    .tip-box.tip .tip-title { color: #28c840; }
+    .tip-box.warn .tip-title { color: #febc2e; }
+    .tip-box.info .tip-title { color: var(--naranja); }
+
+    /* ── CARDS DE ESTRUCTURA ── */
+    .struct-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin: 28px 0; }
+    .struct-card { background: var(--hueso); color: var(--negro); border-left: 4px solid var(--naranja); padding: 18px 16px; position: relative; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+    .struct-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,.35); }
+    .struct-card::after { content: ''; position: absolute; bottom: 0; right: 0; width: 40px; height: 40px; background: repeating-conic-gradient(rgba(0,0,0,.06) 0% 25%, transparent 0% 50%); background-size: 8px 8px; }
+    .struct-num { font-family: 'Orbitron', monospace; font-size: .55rem; font-weight: 700; letter-spacing: .2em; color: var(--rojo-oscuro); margin-bottom: 4px; }
+    .struct-title { font-family: 'Orbitron', monospace; font-size: .78rem; font-weight: 700; color: #111; margin-bottom: 6px; }
+    .struct-code { font-family: 'Share Tech Mono', monospace; font-size: .72rem; color: var(--naranja); margin-bottom: 6px; }
+    .struct-desc { font-size: .82rem; color: #444; line-height: 1.5; font-weight: 300; }
+
+    /* ── BOTÓN BACK FINAL ── */
+    .back-bottom { text-align: center; padding: 40px 20px 20px; position: relative; z-index: 1; background: var(--gris-oscuro); }
+    .back-bottom-btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 32px; background: rgba(227,76,38,.08); border: 1px solid rgba(227,76,38,.5); color: var(--blanco); font-family: 'Orbitron', monospace; font-size: .65rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; text-decoration: none; clip-path: polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%); transition: background .2s, transform .15s; }
+    .back-bottom-btn:hover { background: var(--naranja); border-color: var(--naranja); transform: translateX(-3px); }
+    .back-bottom-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
+
+    /* ── FOOTER ── */
+    footer { position: relative; z-index: 1; background: #050505; border-top: 1px solid rgba(225,6,0,.3); text-align: center; padding: 30px 20px 40px; }
+    .checkered-bottom { position: absolute; bottom: 0; left: 0; width: 100%; height: 6px; background-image: repeating-conic-gradient(#333 0% 25%, #111 0% 50%); background-size: 12px 12px; }
+    footer p { font-family: 'Rajdhani', sans-serif; font-size: .85rem; color: rgba(255,255,255,.35); line-height: 2; letter-spacing: .08em; }
+    footer span { color: var(--plateado); font-weight: 600; }
+    footer .rojo { color: var(--rojo); }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-right { padding: 20px 20px 50px; }
+      .terminal-card { width: 100%; max-width: 360px; }
+      .hero-left { padding: 60px 28px 30px; }
+      .nav-breadcrumb, .nav-lap { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="track-lines">
+  <div class="track-line"></div><div class="track-line"></div>
+  <div class="track-line"></div><div class="track-line"></div>
+</div>
+
+<!-- NAV -->
+<nav class="nav-back">
+  <a href="index.html" class="back-btn">
+    <svg viewBox="0 0 24 24"><path d="M19 12H5M5 12l7 7M5 12l7-7"/></svg>
+    Portafolio
+  </a>
+  <span class="nav-breadcrumb">
+    Cultura Digital 2 <span class="sep">›</span> IA <span class="sep">›</span>
+    <span class="current">Tarea 03</span>
+  </span>
+  <span class="nav-lap">⚑ TAREA 03 / 06</span>
+</nav>
+
+<!-- ══════════════════════════════════
+     HERO — PORTADA DIFERENCIADA
+     Tema: terminal de código naranja
+══════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-stripe"></div>
+  <div class="hero-num-bg">03</div>
+
+  <!-- Panel izquierdo -->
+  <div class="hero-left">
+    <p class="hero-tag">Cultura Digital 2 · IA</p>
+    <p class="hero-tarea-label">⚑ Tarea 03</p>
+    <h1 class="hero-title">GUÍA<br/>HTML5</h1>
+    <p class="hero-title-accent">Aprende desde cero</p>
+    <div class="hero-divider">
+      <div class="hero-divider-line"></div>
+      <div class="hero-divider-dot"></div>
+    </div>
+    <p class="hero-lede">
+      HyperText Markup Language 5 es el lenguaje base de toda la web.
+      Esta guía te llevará desde los conceptos más básicos hasta las etiquetas
+      semánticas modernas, con <strong>ejemplos de código reales</strong>
+      que puedes usar desde el primer día.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">110+</span>
+        <span class="stat-label">Etiquetas HTML</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-item">
+        <span class="stat-num">1993</span>
+        <span class="stat-label">Año creación</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-item">
+        <span class="stat-num">HTML5</span>
+        <span class="stat-label">Versión actual</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel derecho: terminal -->
+  <div class="hero-right">
+    <div class="terminal-card">
+      <div class="terminal-header">
+        <span class="t-dot t-dot-r"></span>
+        <span class="t-dot t-dot-y"></span>
+        <span class="t-dot t-dot-g"></span>
+        <span class="terminal-title">index.html — Mi primera página</span>
+      </div>
+      <div class="terminal-body">
+<span class="cc">&lt;!-- Mi primera página HTML5 --&gt;</span>
+<span class="ck">&lt;!DOCTYPE</span> <span class="ca">html</span><span class="ck">&gt;</span>
+<span class="ck">&lt;html</span> <span class="ca">lang=</span><span class="cs">"es"</span><span class="ck">&gt;</span>
+
+  <span class="ck">&lt;head&gt;</span>
+    <span class="ck">&lt;meta</span> <span class="ca">charset=</span><span class="cs">"UTF-8"</span><span class="ck">/&gt;</span>
+    <span class="ck">&lt;title&gt;</span><span class="cw">Mi Portafolio</span><span class="ck">&lt;/title&gt;</span>
+  <span class="ck">&lt;/head&gt;</span>
+
+  <span class="ck">&lt;body&gt;</span>
+    <span class="ck">&lt;h1&gt;</span><span class="cw">¡Hola, Mundo!</span><span class="ck">&lt;/h1&gt;</span>
+    <span class="ck">&lt;p&gt;</span><span class="cw">Cultura Digital 2</span><span class="ck">&lt;/p&gt;</span>
+  <span class="ck">&lt;/body&gt;</span>
+
+<span class="ck">&lt;/html&gt;</span><span class="cursor"></span>
+      </div>
+      <div class="terminal-badge">⚑ HTML5 · W3C Standard · 2014</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     CONTENIDO
+══════════════════════════════════ -->
+<article class="article-body">
+  <div class="article-inner">
+
+    <!-- ¿QUÉ ES HTML? -->
+    <div class="section-header"><h2>¿QUÉ <span>ES HTML?</span></h2></div>
+    <p class="article-text">
+      <strong>HTML (HyperText Markup Language)</strong> es el lenguaje estándar para crear páginas web.
+      No es un lenguaje de programación — es un <span class="hl">lenguaje de marcado</span>, lo que significa
+      que usa etiquetas para describir la estructura y el contenido de una página: títulos, párrafos,
+      imágenes, enlaces, formularios y más.
+    </p>
+    <p class="article-text">
+      Todo lo que ves en un navegador web está construido con HTML como base. CSS se encarga del estilo visual
+      y JavaScript de la interactividad, pero <strong>sin HTML no existe ninguna página web</strong>.
+    </p>
+
+    <div class="pull-quote">
+      <p>HTML es el esqueleto de la web. Todo lo demás — estilos, interactividad — se construye sobre él.</p>
+      <cite>— W3C · World Wide Web Consortium</cite>
+    </div>
+
+    <!-- ESTRUCTURA BÁSICA -->
+    <div class="section-header"><h2>ESTRUCTURA <span>BÁSICA</span></h2></div>
+    <p class="article-text">
+      Todo documento HTML tiene una estructura obligatoria que el navegador necesita para
+      interpretar correctamente la página. Esta estructura se compone de cinco partes fundamentales:
+    </p>
+
+    <div class="struct-grid">
+      <div class="struct-card">
+        <p class="struct-num">⚑ PARTE 01</p>
+        <p class="struct-title">DOCTYPE</p>
+        <p class="struct-code">&lt;!DOCTYPE html&gt;</p>
+        <p class="struct-desc">Declara al navegador que el documento usa HTML5. Siempre va en la primera línea.</p>
+      </div>
+      <div class="struct-card">
+        <p class="struct-num">⚑ PARTE 02</p>
+        <p class="struct-title">Etiqueta HTML</p>
+        <p class="struct-code">&lt;html lang="es"&gt;</p>
+        <p class="struct-desc">Contiene todo el documento. El atributo lang indica el idioma de la página.</p>
+      </div>
+      <div class="struct-card">
+        <p class="struct-num">⚑ PARTE 03</p>
+        <p class="struct-title">HEAD</p>
+        <p class="struct-code">&lt;head&gt; ... &lt;/head&gt;</p>
+        <p class="struct-desc">Contiene metadatos: título, codificación, enlaces a CSS, etc. No visible al usuario.</p>
+      </div>
+      <div class="struct-card">
+        <p class="struct-num">⚑ PARTE 04</p>
+        <p class="struct-title">BODY</p>
+        <p class="struct-code">&lt;body&gt; ... &lt;/body&gt;</p>
+        <p class="struct-desc">Todo el contenido visible de la página va aquí: textos, imágenes, botones.</p>
+      </div>
+    </div>
+
+    <div class="code-block-wrap">
+      <div class="code-block-label">
+        <span>⚑ Estructura completa de un documento HTML5</span>
+        <div class="dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></div>
+      </div>
+<pre class="code-block"><span class="cc">&lt;!-- 1. Declaración del tipo de documento --&gt;</span>
+<span class="ck">&lt;!DOCTYPE</span> <span class="ca">html</span><span class="ck">&gt;</span>
+
+<span class="cc">&lt;!-- 2. Raíz del documento --&gt;</span>
+<span class="ck">&lt;html</span> <span class="ca">lang=</span><span class="cs">"es"</span><span class="ck">&gt;</span>
+
+  <span class="cc">&lt;!-- 3. Cabecera (no visible) --&gt;</span>
+  <span class="ck">&lt;head&gt;</span>
+    <span class="ck">&lt;meta</span> <span class="ca">charset=</span><span class="cs">"UTF-8"</span><span class="ck">/&gt;</span>
+    <span class="ck">&lt;meta</span> <span class="ca">name=</span><span class="cs">"viewport"</span> <span class="ca">content=</span><span class="cs">"width=device-width, initial-scale=1.0"</span><span class="ck">/&gt;</span>
+    <span class="ck">&lt;title&gt;</span><span class="cw">Título de mi página</span><span class="ck">&lt;/title&gt;</span>
+    <span class="ck">&lt;link</span> <span class="ca">rel=</span><span class="cs">"stylesheet"</span> <span class="ca">href=</span><span class="cs">"estilos.css"</span><span class="ck">/&gt;</span>
+  <span class="ck">&lt;/head&gt;</span>
+
+  <span class="cc">&lt;!-- 4. Cuerpo (contenido visible) --&gt;</span>
+  <span class="ck">&lt;body&gt;</span>
+    <span class="ck">&lt;h1&gt;</span><span class="cw">Bienvenido a mi página</span><span class="ck">&lt;/h1&gt;</span>
+    <span class="ck">&lt;p&gt;</span><span class="cw">Este es un párrafo de texto.</span><span class="ck">&lt;/p&gt;</span>
+  <span class="ck">&lt;/body&gt;</span>
+
+<span class="ck">&lt;/html&gt;</span></pre>
+    </div>
+
+    <!-- ETIQUETAS ESENCIALES -->
+    <div class="section-header"><h2>ETIQUETAS <span>ESENCIALES</span></h2></div>
+    <p class="article-text">
+      Las etiquetas HTML se escriben entre corchetes angulares <span class="hl">&lt; &gt;</span>. La mayoría
+      tienen una etiqueta de apertura y una de cierre. Conocer estas etiquetas base te permitirá
+      construir cualquier página web.
+    </p>
+
+    <div class="etiquetas-grid">
+
+      <!-- Headings -->
+      <div class="etiqueta-card">
+        <div class="etiqueta-header">
+          <span class="etiqueta-tag-preview">&lt;h1&gt; — &lt;h6&gt;</span>
+          <span class="etiqueta-cat">Texto · Título</span>
+        </div>
+        <div class="etiqueta-body">
+          <p class="etiqueta-desc">Encabezados de 6 niveles. <strong>h1 es el más importante</strong> (título principal) y h6 el menor. Solo debe existir un h1 por página.</p>
+          <div class="mini-code"><span class="ck">&lt;h1&gt;</span>Título Principal<span class="ck">&lt;/h1&gt;</span>
+<span class="ck">&lt;h2&gt;</span>Subtítulo<span class="ck">&lt;/h2&gt;</span>
+<span class="ck">&lt;h3&gt;</span>Sección<span class="ck">&lt;/h3&gt;</span></div>
+        </div>
+      </div>
+
+      <!-- Párrafo -->
+      <div class="etiqueta-card">
+        <div class="etiqueta-header">
+          <span class="etiqueta-tag-preview">&lt;p&gt;</span>
+          <span class="etiqueta-cat">Texto · Párrafo</span>
+        </div>
+        <div class="etiqueta-body">
+          <p class="etiqueta-desc">Define un párrafo de texto. El navegador agrega automáticamente espacio antes y después.</p>
+          <div class="mini-code"><span class="ck">&lt;p&gt;</span>Esto es un párrafo
+de texto normal.<span class="ck">&lt;/p&gt;</span></div>
+        </div>
+      </div>
+
+      <!-- Links -->
+      <div class="etiqueta-card">
+        <div class="etiqueta-header">
+          <span class="etiqueta-tag-preview">&lt;a&gt;</span>
+          <span class="etiqueta-cat">Navegación · Enlace</span>
+        </div>
+        <div class="etiqueta-body">
+          <p class="etiqueta-desc">Crea un hipervínculo. El atributo <strong>href</strong> especifica la URL destino. Con target="_blank" abre en nueva pestaña.</p>
+          <div class="mini-code"><span class="ck">&lt;a</span> <span class="ca">href=</span><span class="cs">"https://google.com"</span>
+   <span class="ca">target=</span><span class="cs">"_blank"</span><span class="ck">&gt;</span>
+  Ir a Google
+<span class="ck">&lt;/a&gt;</span></div>
+        </div>
+      </div>
+
+      <!-- Imagen -->
+      <div class="etiqueta-card">
+        <div class="etiqueta-header">
+          <span class="etiqueta-tag-preview">&lt;img&gt;</span>
+          <span class="etiqueta-cat">Multimedia · Imagen</span>
+        </div>
+        <div class="etiqueta-body">
+          <p class="etiqueta-desc">Inserta una imagen. <strong>src</strong> es la ruta, <strong>alt</strong> es el texto alternativo (obligatorio para accesibilidad).</p>
+          <div class="mini-code"><span class="ck">&lt;img</span>
+  <span class="ca">src=</span><span class="cs">"foto.jpg"</span>
+  <span class="ca">alt=</span><span class="cs">"Descripción"</span>
+  <span class="ca">width=</span><span class="cs">"300"</span>
+<span class="ck">/&gt;</span></div>
+        </div>
+      </div>
+
+      <!-- Listas -->
+      <div class="etiqueta-card">
+        <div class="etiqueta-header">
+          <span class="etiqueta-tag-preview">&lt;ul&gt; / &lt;ol&gt; / &lt;li&gt;</span>
+          <span class="etiqueta-cat">Contenido · Lista</span>
+        </div>
+        <div class="etiqueta-body">
+          <p class="etiqueta-desc"><strong>ul</strong> = lista sin orden (viñetas). <strong>ol</strong> = lista ordenada (números). Cada elemento es un <strong>li</strong>.</p>
+          <div class="mini-code"><span class="ck">&lt;ul&gt;</span>
+  <span class="ck">&lt;li&gt;</span>HTML<span class="ck">&lt;/li&gt;</span>
+  <span class="ck">&lt;li&gt;</span>CSS<span class="ck">&lt;/li&gt;</span>
+<span class="ck">&lt;/ul&gt;</span></div>
+        </div>
+      </div>
+
+      <!-- Div / Span -->
+      <div class="etiqueta-card">
+        <div class="etiqueta-header">
+          <span class="etiqueta-tag-preview">&lt;div&gt; / &lt;span&gt;</span>
+          <span class="etiqueta-cat">Estructura · Contenedor</span>
+        </div>
+        <div class="etiqueta-body">
+          <p class="etiqueta-desc"><strong>div</strong> es un contenedor de bloque para agrupar elementos. <strong>span</strong> es un contenedor en línea para aplicar estilos a texto.</p>
+          <div class="mini-code"><span class="ck">&lt;div</span> <span class="ca">class=</span><span class="cs">"caja"</span><span class="ck">&gt;</span>
+  Texto con
+  <span class="ck">&lt;span</span> <span class="ca">style=</span><span class="cs">"color:red"</span><span class="ck">&gt;</span>
+    color
+  <span class="ck">&lt;/span&gt;</span>
+<span class="ck">&lt;/div&gt;</span></div>
+        </div>
+      </div>
+
+      <!-- Formulario -->
+      <div class="etiqueta-card">
+        <div class="etiqueta-header">
+          <span class="etiqueta-tag-preview">&lt;form&gt; / &lt;input&gt;</span>
+          <span class="etiqueta-cat">Interacción · Formulario</span>
+        </div>
+        <div class="etiqueta-body">
+          <p class="etiqueta-desc">Crea formularios interactivos. Input puede ser texto, email, número, checkbox, botón y más según el atributo <strong>type</strong>.</p>
+          <div class="mini-code"><span class="ck">&lt;form&gt;</span>
+  <span class="ck">&lt;input</span> <span class="ca">type=</span><span class="cs">"text"</span>
+         <span class="ca">placeholder=</span><span class="cs">"Nombre"</span><span class="ck">/&gt;</span>
+  <span class="ck">&lt;button</span> <span class="ca">type=</span><span class="cs">"submit"</span><span class="ck">&gt;</span>
+    Enviar
+  <span class="ck">&lt;/button&gt;</span>
+<span class="ck">&lt;/form&gt;</span></div>
+        </div>
+      </div>
+
+      <!-- Tabla -->
+      <div class="etiqueta-card">
+        <div class="etiqueta-header">
+          <span class="etiqueta-tag-preview">&lt;table&gt;</span>
+          <span class="etiqueta-cat">Datos · Tabla</span>
+        </div>
+        <div class="etiqueta-body">
+          <p class="etiqueta-desc"><strong>table</strong> crea la tabla, <strong>tr</strong> es una fila, <strong>th</strong> encabezado de columna y <strong>td</strong> celda de dato.</p>
+          <div class="mini-code"><span class="ck">&lt;table&gt;</span>
+  <span class="ck">&lt;tr&gt;</span>
+    <span class="ck">&lt;th&gt;</span>Nombre<span class="ck">&lt;/th&gt;</span>
+    <span class="ck">&lt;th&gt;</span>Nota<span class="ck">&lt;/th&gt;</span>
+  <span class="ck">&lt;/tr&gt;</span>
+  <span class="ck">&lt;tr&gt;</span>
+    <span class="ck">&lt;td&gt;</span>Angel<span class="ck">&lt;/td&gt;</span><span class="ck">&lt;td&gt;</span>10<span class="ck">&lt;/td&gt;</span>
+  <span class="ck">&lt;/tr&gt;</span>
+<span class="ck">&lt;/table&gt;</span></div>
+        </div>
+      </div>
+
+    </div><!-- /etiquetas-grid -->
+
+    <!-- ETIQUETAS SEMÁNTICAS -->
+    <div class="section-header"><h2>ETIQUETAS <span>SEMÁNTICAS</span></h2></div>
+    <p class="article-text">
+      HTML5 introdujo etiquetas semánticas que describen el <span class="hl">significado del contenido</span>,
+      no solo su apariencia. Esto mejora la accesibilidad, el SEO y la legibilidad del código.
+      Son el estándar moderno y reemplazan al abuso del <code style="color:var(--naranja);font-family:'Share Tech Mono',monospace">&lt;div&gt;</code>.
+    </p>
+
+    <div class="code-block-wrap">
+      <div class="code-block-label">
+        <span>⚑ Estructura semántica moderna con HTML5</span>
+        <div class="dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></div>
+      </div>
+<pre class="code-block"><span class="ck">&lt;body&gt;</span>
+
+  <span class="cc">&lt;!-- Barra de navegación principal --&gt;</span>
+  <span class="ck">&lt;header&gt;</span>
+    <span class="ck">&lt;nav&gt;</span>
+      <span class="ck">&lt;a</span> <span class="ca">href=</span><span class="cs">"/"</span><span class="ck">&gt;</span>Inicio<span class="ck">&lt;/a&gt;</span>
+      <span class="ck">&lt;a</span> <span class="ca">href=</span><span class="cs">"/contacto"</span><span class="ck">&gt;</span>Contacto<span class="ck">&lt;/a&gt;</span>
+    <span class="ck">&lt;/nav&gt;</span>
+  <span class="ck">&lt;/header&gt;</span>
+
+  <span class="cc">&lt;!-- Contenido principal --&gt;</span>
+  <span class="ck">&lt;main&gt;</span>
+    <span class="ck">&lt;article&gt;</span>
+      <span class="ck">&lt;h1&gt;</span>Título del artículo<span class="ck">&lt;/h1&gt;</span>
+      <span class="ck">&lt;p&gt;</span>Contenido del artículo...<span class="ck">&lt;/p&gt;</span>
+    <span class="ck">&lt;/article&gt;</span>
+
+    <span class="ck">&lt;aside&gt;</span>
+      <span class="ck">&lt;p&gt;</span>Barra lateral / relacionados<span class="ck">&lt;/p&gt;</span>
+    <span class="ck">&lt;/aside&gt;</span>
+  <span class="ck">&lt;/main&gt;</span>
+
+  <span class="cc">&lt;!-- Pie de página --&gt;</span>
+  <span class="ck">&lt;footer&gt;</span>
+    <span class="ck">&lt;p&gt;</span>© 2025 Mi Portafolio<span class="ck">&lt;/p&gt;</span>
+  <span class="ck">&lt;/footer&gt;</span>
+
+<span class="ck">&lt;/body&gt;</span></pre>
+    </div>
+
+    <!-- TABLA DE ETIQUETAS SEMÁNTICAS -->
+    <div class="tabla-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Etiqueta</th>
+            <th>Equivalente anterior</th>
+            <th>Descripción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>&lt;header&gt;</td><td>&lt;div id="header"&gt;</td><td>Encabezado de la página o sección</td></tr>
+          <tr><td>&lt;nav&gt;</td><td>&lt;div id="nav"&gt;</td><td>Bloque de navegación / menú</td></tr>
+          <tr><td>&lt;main&gt;</td><td>&lt;div id="main"&gt;</td><td>Contenido principal único de la página</td></tr>
+          <tr><td>&lt;article&gt;</td><td>&lt;div class="post"&gt;</td><td>Contenido independiente (blog, noticia)</td></tr>
+          <tr><td>&lt;section&gt;</td><td>&lt;div class="section"&gt;</td><td>Sección temática dentro de la página</td></tr>
+          <tr><td>&lt;aside&gt;</td><td>&lt;div id="sidebar"&gt;</td><td>Contenido secundario / barra lateral</td></tr>
+          <tr><td>&lt;footer&gt;</td><td>&lt;div id="footer"&gt;</td><td>Pie de página con info de contacto / créditos</td></tr>
+          <tr><td>&lt;figure&gt;</td><td>&lt;div class="img"&gt;</td><td>Imagen o ilustración con su descripción</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ATRIBUTOS IMPORTANTES -->
+    <div class="section-header"><h2>ATRIBUTOS <span>IMPORTANTES</span></h2></div>
+    <p class="article-text">
+      Los atributos modifican el comportamiento o la apariencia de las etiquetas HTML.
+      Se escriben dentro de la etiqueta de apertura con el formato <span class="hl">nombre="valor"</span>.
+    </p>
+
+    <div class="tabla-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Atributo</th>
+            <th>Ejemplo</th>
+            <th>Descripción</th>
+            <th>Etiquetas donde se usa</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>id</td><td>id="menu"</td><td>Identificador único del elemento, usado en CSS y JS</td><td>Todas</td></tr>
+          <tr><td>class</td><td>class="btn rojo"</td><td>Clase(s) para aplicar estilos CSS. Puede repetirse</td><td>Todas</td></tr>
+          <tr><td>href</td><td>href="pagina.html"</td><td>URL de destino del enlace</td><td>&lt;a&gt;</td></tr>
+          <tr><td>src</td><td>src="foto.jpg"</td><td>Ruta del archivo de imagen o script</td><td>&lt;img&gt; &lt;script&gt;</td></tr>
+          <tr><td>alt</td><td>alt="Logo"</td><td>Texto alternativo si la imagen no carga</td><td>&lt;img&gt;</td></tr>
+          <tr><td>type</td><td>type="email"</td><td>Tipo de campo en formularios</td><td>&lt;input&gt; &lt;button&gt;</td></tr>
+          <tr><td>placeholder</td><td>placeholder="Tu nombre"</td><td>Texto guía dentro del input</td><td>&lt;input&gt;</td></tr>
+          <tr><td>style</td><td>style="color:red"</td><td>CSS en línea directamente en el elemento</td><td>Todas</td></tr>
+          <tr><td>target</td><td>target="_blank"</td><td>Donde abrir el enlace (_blank = nueva pestaña)</td><td>&lt;a&gt;</td></tr>
+          <tr><td>disabled</td><td>disabled</td><td>Deshabilita el elemento de formulario</td><td>&lt;input&gt; &lt;button&gt;</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- CONSEJOS -->
+    <div class="section-header"><h2>CONSEJOS <span>PARA APRENDER</span></h2></div>
+
+    <div class="tip-box tip">
+      <span class="tip-icon">✅</span>
+      <div class="tip-content">
+        <p class="tip-title">Buena práctica</p>
+        <p><strong>Siempre cierra tus etiquetas.</strong> Aunque algunos navegadores perdonan etiquetas sin cerrar, es fundamental escribir código limpio: <code style="color:var(--naranja);font-family:'Share Tech Mono',monospace">&lt;p&gt;texto&lt;/p&gt;</code></p>
+      </div>
+    </div>
+
+    <div class="tip-box warn">
+      <span class="tip-icon">⚠️</span>
+      <div class="tip-content">
+        <p class="tip-title">Cuidado</p>
+        <p><strong>No uses &lt;div&gt; para todo.</strong> HTML5 tiene etiquetas semánticas específicas. Usa <code style="color:var(--naranja);font-family:'Share Tech Mono',monospace">&lt;nav&gt;</code>, <code style="color:var(--naranja);font-family:'Share Tech Mono',monospace">&lt;header&gt;</code>, <code style="color:var(--naranja);font-family:'Share Tech Mono',monospace">&lt;main&gt;</code> cuando corresponda.</p>
+      </div>
+    </div>
+
+    <div class="tip-box info">
+      <span class="tip-icon">⚑</span>
+      <div class="tip-content">
+        <p class="tip-title">Herramienta recomendada</p>
+        <p><strong>VS Code</strong> es el editor más usado para HTML. Instala la extensión <strong>Live Server</strong> para ver los cambios en tiempo real en el navegador sin necesidad de recargar manualmente.</p>
+      </div>
+    </div>
+
+    <div class="tip-box tip">
+      <span class="tip-icon">💡</span>
+      <div class="tip-content">
+        <p class="tip-title">Atajo útil</p>
+        <p>En VS Code escribe <strong>!</strong> y presiona <strong>Tab</strong> para generar automáticamente la estructura completa de un documento HTML5 sin escribirla desde cero.</p>
+      </div>
+    </div>
+
+    <!-- EJEMPLO COMPLETO -->
+    <div class="section-header"><h2>EJEMPLO <span>COMPLETO</span></h2></div>
+    <p class="article-text">
+      Aquí tienes una página HTML5 completa que integra todo lo aprendido:
+      estructura, etiquetas semánticas, texto, imágenes, listas y un formulario básico.
+    </p>
+
+    <div class="code-block-wrap">
+      <div class="code-block-label">
+        <span>⚑ Página HTML5 completa con semántica moderna</span>
+        <div class="dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></div>
+      </div>
+<pre class="code-block"><span class="ck">&lt;!DOCTYPE</span> <span class="ca">html</span><span class="ck">&gt;</span>
+<span class="ck">&lt;html</span> <span class="ca">lang=</span><span class="cs">"es"</span><span class="ck">&gt;</span>
+<span class="ck">&lt;head&gt;</span>
+  <span class="ck">&lt;meta</span> <span class="ca">charset=</span><span class="cs">"UTF-8"</span><span class="ck">/&gt;</span>
+  <span class="ck">&lt;meta</span> <span class="ca">name=</span><span class="cs">"viewport"</span> <span class="ca">content=</span><span class="cs">"width=device-width, initial-scale=1.0"</span><span class="ck">/&gt;</span>
+  <span class="ck">&lt;title&gt;</span><span class="cw">Mi Portafolio — Cultura Digital 2</span><span class="ck">&lt;/title&gt;</span>
+  <span class="ck">&lt;link</span> <span class="ca">rel=</span><span class="cs">"stylesheet"</span> <span class="ca">href=</span><span class="cs">"estilos.css"</span><span class="ck">/&gt;</span>
+<span class="ck">&lt;/head&gt;</span>
+<span class="ck">&lt;body&gt;</span>
+
+  <span class="ck">&lt;header&gt;</span>
+    <span class="ck">&lt;h1&gt;</span><span class="cw">Mi Portafolio</span><span class="ck">&lt;/h1&gt;</span>
+    <span class="ck">&lt;nav&gt;</span>
+      <span class="ck">&lt;a</span> <span class="ca">href=</span><span class="cs">"#sobre-mi"</span><span class="ck">&gt;</span><span class="cw">Sobre mí</span><span class="ck">&lt;/a&gt;</span>
+      <span class="ck">&lt;a</span> <span class="ca">href=</span><span class="cs">"#proyectos"</span><span class="ck">&gt;</span><span class="cw">Proyectos</span><span class="ck">&lt;/a&gt;</span>
+      <span class="ck">&lt;a</span> <span class="ca">href=</span><span class="cs">"#contacto"</span><span class="ck">&gt;</span><span class="cw">Contacto</span><span class="ck">&lt;/a&gt;</span>
+    <span class="ck">&lt;/nav&gt;</span>
+  <span class="ck">&lt;/header&gt;</span>
+
+  <span class="ck">&lt;main&gt;</span>
+    <span class="ck">&lt;section</span> <span class="ca">id=</span><span class="cs">"sobre-mi"</span><span class="ck">&gt;</span>
+      <span class="ck">&lt;h2&gt;</span><span class="cw">Sobre mí</span><span class="ck">&lt;/h2&gt;</span>
+      <span class="ck">&lt;img</span> <span class="ca">src=</span><span class="cs">"foto.jpg"</span> <span class="ca">alt=</span><span class="cs">"Mi foto"</span><span class="ck">/&gt;</span>
+      <span class="ck">&lt;p&gt;</span><span class="cw">Soy estudiante de CBTIS 144, especialidad IA.</span><span class="ck">&lt;/p&gt;</span>
+    <span class="ck">&lt;/section&gt;</span>
+
+    <span class="ck">&lt;section</span> <span class="ca">id=</span><span class="cs">"proyectos"</span><span class="ck">&gt;</span>
+      <span class="ck">&lt;h2&gt;</span><span class="cw">Mis proyectos</span><span class="ck">&lt;/h2&gt;</span>
+      <span class="ck">&lt;ul&gt;</span>
+        <span class="ck">&lt;li&gt;</span><span class="cw">Portafolio Cultura Digital 2</span><span class="ck">&lt;/li&gt;</span>
+        <span class="ck">&lt;li&gt;</span><span class="cw">Página de Tim Berners-Lee</span><span class="ck">&lt;/li&gt;</span>
+        <span class="ck">&lt;li&gt;</span><span class="cw">Guía de lenguajes</span><span class="ck">&lt;/li&gt;</span>
+      <span class="ck">&lt;/ul&gt;</span>
+    <span class="ck">&lt;/section&gt;</span>
+
+    <span class="ck">&lt;section</span> <span class="ca">id=</span><span class="cs">"contacto"</span><span class="ck">&gt;</span>
+      <span class="ck">&lt;h2&gt;</span><span class="cw">Contacto</span><span class="ck">&lt;/h2&gt;</span>
+      <span class="ck">&lt;form&gt;</span>
+        <span class="ck">&lt;input</span> <span class="ca">type=</span><span class="cs">"text"</span> <span class="ca">placeholder=</span><span class="cs">"Tu nombre"</span><span class="ck">/&gt;</span>
+        <span class="ck">&lt;input</span> <span class="ca">type=</span><span class="cs">"email"</span> <span class="ca">placeholder=</span><span class="cs">"Tu correo"</span><span class="ck">/&gt;</span>
+        <span class="ck">&lt;button</span> <span class="ca">type=</span><span class="cs">"submit"</span><span class="ck">&gt;</span><span class="cw">Enviar</span><span class="ck">&lt;/button&gt;</span>
+      <span class="ck">&lt;/form&gt;</span>
+    <span class="ck">&lt;/section&gt;</span>
+  <span class="ck">&lt;/main&gt;</span>
+
+  <span class="ck">&lt;footer&gt;</span>
+    <span class="ck">&lt;p&gt;</span><span class="cw">© 2025 Angel — CBTIS 144</span><span class="ck">&lt;/p&gt;</span>
+  <span class="ck">&lt;/footer&gt;</span>
+
+<span class="ck">&lt;/body&gt;</span>
+<span class="ck">&lt;/html&gt;</span></pre>
+    </div>
+
+  </div><!-- /article-inner -->
+</article>
+
+<!-- BOTÓN REGRESAR FINAL -->
+<div class="back-bottom">
+  <a href="index.html" class="back-bottom-btn">
+    <svg viewBox="0 0 24 24"><path d="M19 12H5M5 12l7 7M5 12l7-7"/></svg>
+    ← Volver al Portafolio
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p><span class="rojo">⚑</span> <span>Centro de Bachillerato Tecnológico Industrial y Social 144</span></p>
+  <p>Especialidad: <span>Inteligencia Artificial</span></p>
+  <p>Alumno: <span>Angel de Jesús García Palacios</span></p>
+  <p>Profesor: <span>Jordy Chirino Balcázar</span></p>
+  <div class="checkered-bottom"></div>
+</footer>
+
+</body>
+</html>

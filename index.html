@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portafolio – Cultura Digital 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --rojo: #e10600;
+      --rojo-oscuro: #8b0000;
+      --negro: #0a0a0a;
+      --gris-oscuro: #111111;
+      --gris-medio: #1c1c1c;
+      --gris-claro: #2a2a2a;
+      --plateado: #c0c0c0;
+      --oro: #ffd700;
+      --blanco: #f0f0f0;
+      --hueso: #f5f0e8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Rajdhani', sans-serif; background: var(--negro); color: var(--blanco); overflow-x: hidden; }
+
+    /* ── LÍNEAS ANIMADAS ── */
+    .track-lines { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+    .track-line { position: absolute; height: 1px; background: linear-gradient(90deg, transparent, rgba(225,6,0,.15), transparent); animation: sweep 4s linear infinite; opacity: 0; }
+    .track-line:nth-child(1) { top: 20%; animation-delay: 0s; }
+    .track-line:nth-child(2) { top: 45%; animation-delay: 1.3s; }
+    .track-line:nth-child(3) { top: 70%; animation-delay: 2.6s; }
+    .track-line:nth-child(4) { top: 85%; animation-delay: 0.7s; }
+    @keyframes sweep { 0% { transform: translateX(-100%); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateX(100%); opacity: 0; } }
+
+    /* ── PORTADA ── */
+    .portada {
+      position: relative; min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      padding: 40px 20px 80px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(225,6,0,.18) 0%, transparent 60%), linear-gradient(180deg, #0a0a0a 0%, #111 100%);
+      overflow: hidden; z-index: 1;
+    }
+    .checkered-top { position: absolute; top: 0; left: 0; width: 100%; height: 8px; background-image: repeating-conic-gradient(#fff 0% 25%, #111 0% 50%); background-size: 16px 16px; }
+    .pole-number { font-family: 'Orbitron', monospace; font-size: clamp(6rem, 20vw, 14rem); font-weight: 900; color: transparent; -webkit-text-stroke: 1px rgba(225,6,0,.1); position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); user-select: none; pointer-events: none; }
+    .portada-tag { font-family: 'Orbitron', monospace; font-size: .6rem; letter-spacing: .4em; text-transform: uppercase; color: var(--rojo); margin-bottom: 8px; animation: fadeUp .6s ease both; }
+    .portada h1 { font-family: 'Orbitron', monospace; font-size: clamp(2rem, 8vw, 5.5rem); font-weight: 900; line-height: 1; color: var(--blanco); text-shadow: 0 0 40px rgba(225,6,0,.4); animation: fadeUp .7s .1s ease both; position: relative; }
+    .portada h1 span { color: var(--rojo); }
+    .portada-subtitulo { font-family: 'Orbitron', monospace; font-size: clamp(.9rem, 3vw, 1.6rem); color: var(--plateado); letter-spacing: .15em; margin-top: 6px; animation: fadeUp .7s .2s ease both; }
+    .portada-especialidad { margin-top: 16px; font-size: 1rem; font-weight: 300; color: rgba(255,255,255,.5); letter-spacing: .1em; animation: fadeUp .7s .3s ease both; }
+    .portada-autor { margin-top: 4px; font-family: 'Orbitron', monospace; font-size: .8rem; font-weight: 400; color: var(--oro); letter-spacing: .2em; animation: fadeUp .7s .35s ease both; }
+
+    .redes { display: flex; gap: 12px; margin-top: 28px; animation: fadeUp .7s .45s ease both; flex-wrap: wrap; justify-content: center; }
+    .red-btn { display: flex; align-items: center; gap: 8px; padding: 10px 22px; border: 1px solid rgba(225,6,0,.5); border-radius: 2px; background: rgba(225,6,0,.08); color: var(--blanco); font-family: 'Rajdhani', sans-serif; font-size: .85rem; font-weight: 600; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; transition: background .2s, border-color .2s, transform .15s; clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%); }
+    .red-btn:hover { background: rgba(225,6,0,.25); border-color: var(--rojo); transform: translateY(-2px); }
+    .red-btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+    /* ── CIENTÍFICOS ── */
+    .seccion-ciencia { position: relative; z-index: 1; padding: 70px 20px; background: linear-gradient(180deg, #0a0a0a 0%, #0f0f0f 100%); }
+    .seccion-header { max-width: 1100px; margin: 0 auto 40px; display: flex; align-items: center; gap: 16px; }
+    .seccion-header::before, .seccion-header::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--rojo), transparent); }
+    .seccion-header h2 { font-family: 'Orbitron', monospace; font-size: clamp(1rem, 3vw, 1.5rem); font-weight: 700; color: var(--blanco); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+    .seccion-header h2 span { color: var(--rojo); }
+
+    .ciencia-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+    .ciencia-card { background: var(--gris-medio); border: 1px solid rgba(225,6,0,.2); border-top: 3px solid var(--rojo); border-radius: 3px; padding: 22px 16px 18px; text-align: center; transition: transform .25s, box-shadow .25s, border-color .25s; position: relative; overflow: hidden; }
+    .ciencia-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 100%; background: linear-gradient(135deg, rgba(225,6,0,.04) 0%, transparent 60%); pointer-events: none; }
+    .ciencia-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(225,6,0,.2); border-color: var(--rojo); }
+    .ciencia-emoji { font-size: 2.4rem; display: block; margin-bottom: 10px; }
+    .ciencia-nombre { font-family: 'Orbitron', monospace; font-size: .75rem; font-weight: 700; color: var(--blanco); letter-spacing: .05em; margin-bottom: 6px; }
+    .ciencia-campo { font-size: .75rem; font-weight: 300; color: var(--rojo); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
+    .ciencia-dato { font-size: .78rem; color: var(--plateado); line-height: 1.5; font-weight: 300; }
+    .ciencia-pos { position: absolute; top: 8px; right: 10px; font-family: 'Orbitron', monospace; font-size: .6rem; color: rgba(225,6,0,.4); font-weight: 900; }
+
+    /* ── TAREAS ── */
+    .seccion-tareas { position: relative; z-index: 1; padding: 20px 20px 70px; }
+    .cards-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+    .card { background: var(--hueso); color: var(--negro); border-radius: 3px; border-left: 4px solid var(--rojo); padding: 0; display: flex; flex-direction: column; gap: 0; box-shadow: 0 4px 24px rgba(0,0,0,.4); transition: transform .25s, box-shadow .25s; position: relative; overflow: hidden; }
+    .card::after { content: ''; position: absolute; bottom: 0; right: 0; width: 60px; height: 60px; background: repeating-conic-gradient(rgba(0,0,0,.06) 0% 25%, transparent 0% 50%); background-size: 10px 10px; pointer-events: none; }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+
+    /* Mitad superior: banner visual */
+    .card-banner {
+      width: 100%; height: 160px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; flex-shrink: 0;
+    }
+    .card-banner svg { position: relative; z-index: 2; }
+    .card-banner-label {
+      position: absolute; bottom: 10px; left: 14px;
+      font-family: 'Orbitron', monospace; font-size: .48rem;
+      letter-spacing: .18em; text-transform: uppercase;
+      color: rgba(255,255,255,.5); z-index: 3;
+    }
+    .card-banner-num {
+      position: absolute; right: 10px; bottom: -6px;
+      font-family: 'Orbitron', monospace; font-size: 4.5rem;
+      font-weight: 900; color: rgba(255,255,255,.05);
+      line-height: 1; user-select: none; z-index: 1;
+    }
+
+    /* Contenido inferior */
+    .card-body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-lap { font-family: 'Orbitron', monospace; font-size: .6rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--rojo-oscuro); }
+    .card h3 { font-family: 'Orbitron', monospace; font-size: .88rem; font-weight: 700; color: #111; line-height: 1.35; }
+    .card p { font-size: .85rem; font-weight: 300; color: #444; flex: 1; line-height: 1.5; }
+    .btn-tarea { margin-top: 10px; align-self: flex-start; padding: 8px 20px; background: var(--negro); color: var(--blanco); font-family: 'Orbitron', monospace; font-size: .65rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; border: none; border-left: 3px solid var(--rojo); cursor: pointer; text-decoration: none; transition: background .2s, transform .15s; clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%); display: inline-block; }
+    .btn-tarea:hover { background: var(--rojo); transform: scale(1.04); }
+
+    /* ── FOOTER ── */
+    footer { position: relative; z-index: 1; background: #050505; border-top: 1px solid rgba(225,6,0,.3); text-align: center; padding: 30px 20px 40px; }
+    .checkered-bottom { position: absolute; bottom: 0; left: 0; width: 100%; height: 6px; background-image: repeating-conic-gradient(#333 0% 25%, #111 0% 50%); background-size: 12px 12px; }
+    footer p { font-family: 'Rajdhani', sans-serif; font-size: .85rem; color: rgba(255,255,255,.35); line-height: 2; letter-spacing: .08em; }
+    footer span { color: var(--plateado); font-weight: 600; }
+    footer .rojo { color: var(--rojo); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 480px) { .redes { flex-direction: column; align-items: center; } }
+  </style>
+</head>
+<body>
+
+  <div class="track-lines">
+    <div class="track-line"></div>
+    <div class="track-line"></div>
+    <div class="track-line"></div>
+    <div class="track-line"></div>
+  </div>
+
+  <!-- PORTADA -->
+  <section class="portada">
+    <div class="checkered-top"></div>
+    <div class="pole-number">01</div>
+    <p class="portada-tag">⚑ Portafolio Digital</p>
+    <h1>CULTURA<br/><span>DIGITAL 2</span></h1>
+    <p class="portada-subtitulo">Inteligencia Artificial</p>
+    <p class="portada-especialidad">Especialidad: Inteligencia Artificial</p>
+    <p class="portada-autor">ANGEL</p>
+    <div class="redes">
+      <a href="https://www.facebook.com/profile.php?id=61582975207159" target="_blank" class="red-btn">
+        <svg viewBox="0 0 24 24"><path d="M22 12A10 10 0 1 0 10.44 21.9v-6.98H7.9V12h2.54V9.8c0-2.51 1.5-3.9 3.78-3.9 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.92h-2.33V21.9A10 10 0 0 0 22 12z"/></svg>
+        Facebook
+      </a>
+      <a href="https://instagram.com/angel_jesus_cbtis144" target="_blank" class="red-btn">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.17.054 1.97.24 2.43.403a4.9 4.9 0 0 1 1.77 1.153 4.9 4.9 0 0 1 1.153 1.77c.163.46.35 1.26.403 2.43.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.054 1.17-.24 1.97-.403 2.43a4.9 4.9 0 0 1-1.153 1.77 4.9 4.9 0 0 1-1.77 1.153c-.46.163-1.26.35-2.43.403-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.054-1.97-.24-2.43-.403a4.9 4.9 0 0 1-1.77-1.153 4.9 4.9 0 0 1-1.153-1.77c-.163-.46-.35-1.26-.403-2.43C2.175 15.747 2.163 15.367 2.163 12s.012-3.584.07-4.85c.054-1.17.24-1.97.403-2.43a4.9 4.9 0 0 1 1.153-1.77A4.9 4.9 0 0 1 5.56 2.636c.46-.163 1.26-.35 2.43-.403C9.256 2.175 9.636 2.163 12 2.163zm0-2.163C8.756 0 8.333.014 7.053.072 5.775.13 4.902.333 4.14.63a7.07 7.07 0 0 0-2.55 1.66A7.07 7.07 0 0 0 .63 4.14C.333 4.902.13 5.775.072 7.053.014 8.333 0 8.756 0 12c0 3.244.014 3.667.072 4.947.058 1.278.261 2.151.558 2.913a7.07 7.07 0 0 0 1.66 2.55 7.07 7.07 0 0 0 2.55 1.66c.762.297 1.635.5 2.913.558C8.333 23.986 8.756 24 12 24s3.667-.014 4.947-.072c1.278-.058 2.151-.261 2.913-.558a7.07 7.07 0 0 0 2.55-1.66 7.07 7.07 0 0 0 1.66-2.55c.297-.762.5-1.635.558-2.913C23.986 15.667 24 15.244 24 12s-.014-3.667-.072-4.947c-.058-1.278-.261-2.151-.558-2.913a7.07 7.07 0 0 0-1.66-2.55 7.07 7.07 0 0 0-2.55-1.66C18.398.333 17.525.13 16.247.072 14.967.014 14.544 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+        Instagram
+      </a>
+    </div>
+  </section>
+
+ 
+      </div>
+    </div>
+  </section>
+
+  <!-- TAREAS -->
+  <section class="seccion-tareas">
+    <div class="seccion-header" style="max-width:1100px;margin:0 auto 30px;">
+      <h2>TAREAS DE  <span>INTELIGENCIA ARTIFICIAL</span></h2>
+    </div>
+    <div class="cards-grid">
+
+      <!-- CARD 01: Tim Berners-Lee -->
+      <div class="card">
+        <div class="card-banner" style="background: linear-gradient(135deg, #0a1628 0%, #0d2a5c 60%, #0a0a14 100%);">
+          <img src= "imagenes/tim.jpg"width="250" height="250">
+        </div>
+        <div class="card-body">
+          <span class="card-lap">tarea 01</span>
+          <h3>EL PADRE DEL INTERNET</h3>
+          <p>Tim Berners-Lee es considerado el padre del internet, creador de la WWW.</p>
+          <a href="tarea01.html" class="btn-tarea">Ver tarea →</a>
+        </div>
+      </div>
+
+      <!-- CARD 02: Lenguajes -->
+      <div class="card">
+        <div class="card-banner" style="background: linear-gradient(135deg, #0d0d0d 0%, #1a1a2e 60%, #0d0d0d 100%);">
+          <img src= "imagenes/lenguaje.jpg"width="250" height="250">
+        </div>
+        <div class="card-body">
+          <span class="card-lap">tarea 02</span>
+          <h3>LENGUAJES DE PROGRAMACIÓN Y DISEÑO</h3>
+          <p>Lenguajes web, de escritorio, diseño y maquetación — cada uno con su propósito específico.</p>
+          <a href="tarea02.html" class="btn-tarea">Ver tarea →</a>
+        </div>
+      </div>
+
+      <!-- CARD 03: Guía HTML5 -->
+      <div class="card">
+        <div class="card-banner" style="background: linear-gradient(135deg, #1a0800 0%, #2d1000 50%, #1a0800 100%);">
+         <img src= "imagenes/html.jpg"width="250" height="250">
+        </div>
+        <div class="card-body">
+          <span class="card-lap">tarea 03</span>
+          <h3>GUÍA PARA APRENDER HTML5</h3>
+          <p>Guía desde cero: etiquetas, conceptos y características esenciales del lenguaje de marcado web.</p>
+          <a href="tarea03.html" class="btn-tarea">Ver tarea →</a>
+        </div>
+      </div>
+
+      <!-- CARD 04: Guía CSS3 -->
+      <div class="card">
+        <div class="card-banner" style="background: linear-gradient(135deg, #000820 0%, #001240 50%, #000820 100%);">
+          <img src= "imagenes/css3.jpg "width="250" height="250" >
+        </div>
+        <div class="card-body">
+          <span class="card-lap">tarea 04</span>
+          <h3>GUÍA PARA APRENDER CSS3</h3>
+          <p>Guía desde cero: propiedades, clases, selectores y características del lenguaje de estilos.</p>
+          <a href="tarea04.html" class="bth-tarea">Ver tarea →</a>
+        </div>
+      </div>
+
+      <!-- CARD 05: Proyecto Final -->
+      <div class="card">
+        <div class="card-banner" style="background: linear-gradient(135deg, #0a0500 0%, #1a1000 50%, #0a0500 100%);">
+          <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,215,0,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,215,0,.04) 1px,transparent 1px);background-size:22px 22px;"></div>
+          <svg width="200" height="100" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="100,8 112,40 148,40 120,60 130,92 100,72 70,92 80,60 52,40 88,40" fill="#ffd700" opacity=".15" stroke="#ffd700" stroke-width="1"/>
+            <text x="100" y="58" text-anchor="middle" font-family="monospace" font-size="26" fill="#ffd700" opacity=".7">★</text>
+            <text x="100" y="82" text-anchor="middle" font-family="'Orbitron',monospace" font-size="8" fill="#ffd700" opacity=".5">FINAL</text>
+            <circle cx="30" cy="25" r="2" fill="#ffd700" opacity=".4"/>
+            <circle cx="170" cy="25" r="2" fill="#ffd700" opacity=".4"/>
+            <circle cx="20" cy="70" r="1.5" fill="#ffd700" opacity=".3"/>
+            <circle cx="180" cy="70" r="1.5" fill="#ffd700" opacity=".3"/>
+          </svg>
+          <span class="card-banner-label">Proyecto integrador · Semestre</span>
+          <span class="card-banner-num">05</span>
+        </div>
+        <div class="card-body">
+          <span class="card-lap">tarea 05</span>
+          <h3>PROYECTO FINAL</h3>
+          <p>Desarrollo de un proyecto integrador aplicando los conocimientos adquiridos durante el semestre.</p>
+          <a href="#" class="btn-tarea">Ver tarea →</a>
+        </div>
+      </div>
+
+      <!-- CARD 06: Herramientas IA -->
+      <div class="card">
+        <div class="card-banner" style="background: linear-gradient(135deg, #080012 0%, #120020 50%, #080012 100%);">
+          <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(162,89,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(162,89,255,.05) 1px,transparent 1px);background-size:22px 22px;"></div>
+          <svg width="220" height="100" viewBox="0 0 220 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="110" cy="45" r="22" stroke="#a259ff" stroke-width="1.5" opacity=".4"/>
+            <circle cx="110" cy="45" r="12" fill="#a259ff" opacity=".15"/>
+            <text x="110" y="51" text-anchor="middle" font-family="monospace" font-size="14" fill="#a259ff" opacity=".8">AI</text>
+            <circle cx="50" cy="25" r="5" fill="#a259ff" opacity=".5"/>
+            <circle cx="170" cy="25" r="5" fill="#1abcfe" opacity=".5"/>
+            <circle cx="40" cy="72" r="4" fill="#0acf83" opacity=".5"/>
+            <circle cx="180" cy="72" r="4" fill="#f24e1e" opacity=".5"/>
+            <circle cx="110" cy="90" r="4" fill="#ffd700" opacity=".4"/>
+            <line x1="50" y1="25" x2="92" y2="38" stroke="#a259ff" stroke-width="1" opacity=".3"/>
+            <line x1="170" y1="25" x2="128" y2="38" stroke="#1abcfe" stroke-width="1" opacity=".3"/>
+            <line x1="40" y1="72" x2="90" y2="55" stroke="#0acf83" stroke-width="1" opacity=".3"/>
+            <line x1="180" y1="72" x2="130" y2="55" stroke="#f24e1e" stroke-width="1" opacity=".3"/>
+            <line x1="110" y1="90" x2="110" y2="67" stroke="#ffd700" stroke-width="1" opacity=".3"/>
+            <text x="28" y="20" font-family="monospace" font-size="6.5" fill="#a259ff" opacity=".5">ChatGPT</text>
+            <text x="155" y="20" font-family="monospace" font-size="6.5" fill="#1abcfe" opacity=".5">Claude</text>
+            <text x="10" y="82" font-family="monospace" font-size="6.5" fill="#0acf83" opacity=".5">Gemini</text>
+            <text x="160" y="82" font-family="monospace" font-size="6.5" fill="#f24e1e" opacity=".5">Copilot</text>
+            <text x="86" y="98" font-family="monospace" font-size="6.5" fill="#ffd700" opacity=".5">MidJourney</text>
+          </svg>
+          <span class="card-banner-label">IA Generativa · Herramientas digitales</span>
+          <span class="card-banner-num">06</span>
+        </div>
+        <div class="card-body">
+          <span class="card-lap">tarea 06</span>
+          <h3>HERRAMIENTAS DIGITALES DE IA</h3>
+          <p>Exploración y uso de herramientas de IA generativa disponibles para estudiantes y profesionales.</p>
+          <a href="#" class="btn-tarea">Ver tarea →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p><span class="rojo">⚑</span> <span>Centro de bachillerato tecnologico industial y social 144</span></p>
+    <p>Especialidad: <span>Inteligencia Artificial</span></p>
+    <p>Alumno: <span>Angel de Jesús García Palacios</span></p>
+    <p>Profesor: <span>Jordy Chirino Balcázar</span></p>
+    <div class="checkered-bottom"></div>
+  </footer>
+
+</body>
+</html>

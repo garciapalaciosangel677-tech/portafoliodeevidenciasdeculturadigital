@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Guía CSS3 — Cultura Digital 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --rojo: #e10600;
+      --rojo-oscuro: #8b0000;
+      --negro: #0a0a0a;
+      --gris-oscuro: #111111;
+      --gris-medio: #1c1c1c;
+      --plateado: #c0c0c0;
+      --blanco: #f0f0f0;
+      --hueso: #f5f0e8;
+      --azul: #264de4;
+      --azul2: #2965f1;
+      --azul-claro: #5b8def;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Rajdhani', sans-serif; background: var(--negro); color: var(--blanco); overflow-x: hidden; }
+
+    /* ── LÍNEAS ANIMADAS ── */
+    .track-lines { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+    .track-line { position: absolute; height: 1px; background: linear-gradient(90deg, transparent, rgba(38,77,228,.2), transparent); animation: sweep 5s linear infinite; opacity: 0; }
+    .track-line:nth-child(1) { top: 18%; animation-delay: 0s; }
+    .track-line:nth-child(2) { top: 42%; animation-delay: 1.6s; }
+    .track-line:nth-child(3) { top: 66%; animation-delay: 3.2s; }
+    .track-line:nth-child(4) { top: 84%; animation-delay: 0.9s; }
+    @keyframes sweep { 0%{transform:translateX(-100%);opacity:0;width:100%} 10%{opacity:1} 90%{opacity:1} 100%{transform:translateX(100%);opacity:0} }
+
+    /* ── NAV ── */
+    .nav-back {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; padding: 0 28px; height: 48px;
+      background: rgba(10,10,10,.96); border-bottom: 1px solid rgba(38,77,228,.35);
+      backdrop-filter: blur(10px); gap: 18px;
+    }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 8px; color: var(--blanco);
+      text-decoration: none; font-family: 'Orbitron', monospace; font-size: .58rem;
+      font-weight: 700; letter-spacing: .15em; text-transform: uppercase;
+      padding: 6px 18px 6px 12px; border: 1px solid rgba(38,77,228,.5);
+      background: rgba(38,77,228,.08);
+      clip-path: polygon(10px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);
+      transition: background .2s, transform .15s;
+    }
+    .back-btn:hover { background: var(--azul); border-color: var(--azul); transform: translateX(-2px); }
+    .back-btn svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; transition: transform .2s; }
+    .back-btn:hover svg { transform: translateX(-3px); }
+    .nav-breadcrumb { font-family: 'Orbitron', monospace; font-size: .52rem; color: rgba(255,255,255,.35); letter-spacing: .12em; text-transform: uppercase; }
+    .nav-breadcrumb .sep { color: var(--azul-claro); margin: 0 6px; }
+    .nav-breadcrumb .current { color: var(--plateado); }
+    .nav-lap { margin-left: auto; font-family: 'Orbitron', monospace; font-size: .52rem; color: var(--azul-claro); letter-spacing: .15em; }
+
+    /* ══════════════════════════════════
+       HERO — portada diferenciada
+       Tema: panel de propiedades CSS / azul profundo
+    ══════════════════════════════════ */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding-top: 48px; overflow: hidden; z-index: 1;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 65% 75% at 80% 35%, rgba(38,77,228,.16) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 50% at 15% 80%, rgba(91,141,239,.06) 0%, transparent 55%),
+        linear-gradient(155deg, #020510 0%, #050c1f 55%, #020510 100%);
+    }
+    .hero-grid-bg {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(38,77,228,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(38,77,228,.04) 1px, transparent 1px);
+      background-size: 36px 36px; pointer-events: none;
+    }
+    /* Stripe lateral izquierdo (diferente a las otras páginas) */
+    .hero-stripe { position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: linear-gradient(180deg, var(--azul), transparent); }
+    .hero-num-bg {
+      position: absolute; bottom: -30px; left: 10px;
+      font-family: 'Orbitron', monospace; font-size: 22vw; font-weight: 900;
+      color: transparent; -webkit-text-stroke: 1px rgba(38,77,228,.05);
+      user-select: none; pointer-events: none; line-height: 1; z-index: 0;
+    }
+
+    /* Panel izquierdo */
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 80px 50px 80px 64px; position: relative; z-index: 2;
+    }
+    .hero-tag { font-family: 'Orbitron', monospace; font-size: .55rem; letter-spacing: .35em; text-transform: uppercase; color: var(--azul-claro); margin-bottom: 10px; display: flex; align-items: center; gap: 10px; animation: fadeUp .5s ease both; }
+    .hero-tag::before { content: ''; width: 24px; height: 1px; background: var(--azul-claro); }
+    .hero-tarea-label { font-family: 'Orbitron', monospace; font-size: .6rem; letter-spacing: .3em; text-transform: uppercase; color: rgba(255,255,255,.28); margin-bottom: 18px; animation: fadeUp .55s .05s ease both; }
+    .hero-title { font-family: 'Orbitron', monospace; font-size: clamp(1.8rem, 4.5vw, 3.8rem); font-weight: 900; line-height: 1; color: var(--blanco); text-shadow: 0 0 60px rgba(38,77,228,.35); animation: fadeUp .6s .1s ease both; margin-bottom: 4px; }
+    .hero-title-accent { font-family: 'Orbitron', monospace; font-size: clamp(.9rem, 2vw, 1.5rem); font-weight: 700; color: var(--azul-claro); letter-spacing: .08em; animation: fadeUp .6s .15s ease both; margin-bottom: 28px; }
+    .hero-divider { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; animation: fadeUp .6s .18s ease both; }
+    .hero-divider-line { height: 2px; width: 50px; background: linear-gradient(90deg, var(--azul-claro), transparent); }
+    .hero-divider-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--azul-claro); }
+    .hero-lede { font-size: 1rem; line-height: 1.7; color: rgba(240,240,240,.7); font-weight: 300; max-width: 420px; margin-bottom: 36px; animation: fadeUp .65s .22s ease both; }
+    .hero-stats { display: flex; gap: 28px; flex-wrap: wrap; animation: fadeUp .7s .28s ease both; }
+    .stat-item { display: flex; flex-direction: column; gap: 2px; }
+    .stat-num { font-family: 'Orbitron', monospace; font-size: 1.6rem; font-weight: 900; color: var(--azul-claro); line-height: 1; }
+    .stat-label { font-family: 'Orbitron', monospace; font-size: .5rem; letter-spacing: .15em; text-transform: uppercase; color: rgba(255,255,255,.35); }
+    .stat-sep { width: 1px; background: rgba(255,255,255,.1); align-self: stretch; }
+
+    /* Panel derecho — inspector de CSS */
+    .hero-right { display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; padding: 60px 40px; }
+
+    .inspector-card {
+      width: 360px;
+      background: #0b0f1e;
+      border: 1px solid rgba(38,77,228,.35);
+      border-top: 3px solid var(--azul);
+      box-shadow: 0 20px 60px rgba(0,0,0,.7), 0 0 40px rgba(38,77,228,.1);
+      animation: fadeUp .8s .3s ease both;
+    }
+    .inspector-tabs {
+      display: flex; background: #0f1525;
+      border-bottom: 1px solid rgba(38,77,228,.2);
+    }
+    .i-tab {
+      font-family: 'Share Tech Mono', monospace; font-size: .65rem;
+      padding: 9px 16px; color: rgba(255,255,255,.35); cursor: default;
+      letter-spacing: .06em; border-right: 1px solid rgba(38,77,228,.15);
+    }
+    .i-tab.active { color: var(--azul-claro); border-bottom: 2px solid var(--azul-claro); background: rgba(38,77,228,.08); margin-bottom: -1px; }
+
+    .inspector-body { padding: 18px 20px 22px; font-family: 'Share Tech Mono', monospace; font-size: .76rem; line-height: 2; }
+
+    /* Colores sintaxis CSS */
+    .csel { color: #e06c75; }
+    .cprop { color: #c678dd; }
+    .cval { color: #98c379; }
+    .cnum { color: #d19a66; }
+    .cunit { color: #56b6c2; }
+    .ccc { color: #5c6370; font-style: italic; }
+    .cbrace { color: #abb2bf; }
+    .chex { color: #e5c07b; }
+
+    /* Indicador de color en línea */
+    .color-dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: middle; border: 1px solid rgba(255,255,255,.2); }
+
+    /* Cursor */
+    .cursor { display: inline-block; width: 7px; height: 13px; background: var(--azul-claro); animation: blink .9s step-end infinite; vertical-align: middle; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    .inspector-badge {
+      margin: 10px 18px 0;
+      padding: 7px 14px;
+      background: rgba(38,77,228,.1);
+      border-left: 2px solid var(--azul);
+      font-family: 'Orbitron', monospace;
+      font-size: .5rem; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--azul-claro);
+    }
+
+    /* ══════════════════════════════════
+       CONTENIDO
+    ══════════════════════════════════ */
+    .article-body { position: relative; z-index: 1; background: var(--gris-oscuro); padding: 70px 20px; }
+    .article-inner { max-width: 900px; margin: 0 auto; }
+
+    .section-header { display: flex; align-items: center; gap: 16px; margin-bottom: 30px; margin-top: 52px; }
+    .section-header:first-child { margin-top: 0; }
+    .section-header::before { content: ''; flex: 0 0 32px; height: 2px; background: var(--azul); }
+    .section-header::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--azul), transparent); }
+    .section-header h2 { font-family: 'Orbitron', monospace; font-size: clamp(.8rem, 2vw, 1rem); font-weight: 700; color: var(--blanco); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+    .section-header h2 span { color: var(--azul-claro); }
+
+    .article-text { font-size: 1rem; line-height: 1.8; color: rgba(240,240,240,.75); font-weight: 300; margin-bottom: 20px; }
+    .article-text strong { color: var(--blanco); font-weight: 600; }
+    .article-text .hl { color: var(--azul-claro); font-weight: 600; }
+    code.ic { font-family: 'Share Tech Mono', monospace; color: var(--azul-claro); font-size: .9em; background: rgba(38,77,228,.1); padding: 1px 6px; border-radius: 2px; }
+
+    .pull-quote { margin: 36px 0; padding: 24px 28px; border-left: 3px solid var(--azul); background: rgba(38,77,228,.07); position: relative; }
+    .pull-quote::before { content: '"'; position: absolute; top: -8px; left: 18px; font-family: 'Orbitron', monospace; font-size: 3.5rem; color: rgba(38,77,228,.2); line-height: 1; }
+    .pull-quote p { font-family: 'Orbitron', monospace; font-size: .85rem; font-weight: 400; color: var(--blanco); letter-spacing: .04em; line-height: 1.6; }
+    .pull-quote cite { display: block; margin-top: 8px; font-size: .7rem; color: var(--azul-claro); letter-spacing: .12em; text-transform: uppercase; font-style: normal; }
+
+    /* ── CÓDIGO ── */
+    .code-block-wrap { margin: 28px 0; }
+    .code-block-label { background: rgba(38,77,228,.12); border: 1px solid rgba(38,77,228,.25); border-bottom: none; padding: 7px 16px; display: flex; align-items: center; gap: 10px; }
+    .code-block-label span { font-family: 'Orbitron', monospace; font-size: .5rem; letter-spacing: .15em; text-transform: uppercase; color: var(--azul-claro); }
+    .code-block-label .dots { display: flex; gap: 5px; margin-left: auto; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dot-r{background:#ff5f57} .dot-y{background:#febc2e} .dot-g{background:#28c840}
+    pre.code-block { background: #080d1a; border: 1px solid rgba(38,77,228,.2); padding: 20px 22px; overflow-x: auto; font-family: 'Share Tech Mono', monospace; font-size: .8rem; line-height: 1.8; color: #abb2bf; margin: 0; }
+
+    /* ── PROPIEDAD CARDS ── */
+    .prop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin: 28px 0; }
+
+    .prop-card {
+      background: var(--gris-medio); border: 1px solid rgba(38,77,228,.15);
+      border-left: 3px solid var(--azul);
+      overflow: hidden; transition: transform .2s, box-shadow .2s;
+    }
+    .prop-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+
+    .prop-header { padding: 13px 16px 9px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,.05); }
+    .prop-preview {
+      font-family: 'Share Tech Mono', monospace; font-size: .72rem;
+      background: rgba(38,77,228,.15); border: 1px solid rgba(38,77,228,.3);
+      color: var(--azul-claro); padding: 3px 10px; border-radius: 2px; white-space: nowrap;
+    }
+    .prop-name { font-family: 'Orbitron', monospace; font-size: .7rem; font-weight: 700; color: var(--blanco); }
+    .prop-cat { font-family: 'Orbitron', monospace; font-size: .46rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.28); margin-left: auto; white-space: nowrap; }
+
+    .prop-body { padding: 11px 16px 13px; }
+    .prop-desc { font-size: .85rem; color: var(--plateado); line-height: 1.5; font-weight: 300; margin-bottom: 10px; }
+    .mini-code { background: #070b15; padding: 10px 12px; font-family: 'Share Tech Mono', monospace; font-size: .72rem; line-height: 1.65; color: #abb2bf; border-top: 1px solid rgba(255,255,255,.05); }
+
+    /* ── DEMOSTRACIONES VISUALES ── */
+    .demo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin: 28px 0; }
+    .demo-card { background: var(--gris-medio); border: 1px solid rgba(38,77,228,.15); overflow: hidden; }
+    .demo-preview {
+      height: 110px; display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      background: #080d1a;
+      border-bottom: 1px solid rgba(38,77,228,.15);
+    }
+    .demo-label-top { position: absolute; top: 8px; left: 12px; font-family: 'Orbitron', monospace; font-size: .45rem; letter-spacing: .12em; color: rgba(255,255,255,.25); text-transform: uppercase; }
+    .demo-code { padding: 12px 14px; font-family: 'Share Tech Mono', monospace; font-size: .72rem; line-height: 1.65; color: #abb2bf; background: #070b15; }
+
+    /* Elementos demo visuales */
+    .box-demo { width: 60px; height: 60px; }
+    .flex-demo { display: flex; gap: 6px; }
+    .flex-item { width: 30px; height: 40px; background: rgba(38,77,228,.6); border: 1px solid var(--azul-claro); display: flex; align-items: center; justify-content: center; font-family: 'Orbitron', monospace; font-size: .5rem; color: var(--blanco); }
+    .grid-demo { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .grid-item { width: 38px; height: 28px; background: rgba(38,77,228,.5); border: 1px solid rgba(91,141,239,.5); }
+    .anim-box { width: 50px; height: 50px; background: var(--azul); border-radius: 4px; animation: spin-demo 3s linear infinite; }
+    @keyframes spin-demo { to { transform: rotate(360deg); } }
+    .grad-box { width: 140px; height: 50px; border-radius: 4px; background: linear-gradient(135deg, #264de4, #5b8def, #264de4); background-size: 200% 200%; animation: grad-move 3s ease infinite; }
+    @keyframes grad-move { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+    .trans-box { width: 54px; height: 54px; background: rgba(38,77,228,.5); border: 2px solid var(--azul-claro); border-radius: 50%; transition: transform .3s, background .3s; cursor: default; }
+    .trans-box:hover { transform: scale(1.3); background: var(--azul); }
+    .shadow-box { width: 60px; height: 50px; background: #1a2545; border-radius: 6px; box-shadow: 0 8px 24px rgba(38,77,228,.5), 0 2px 8px rgba(0,0,0,.8); }
+    .text-demo { font-family: 'Orbitron', monospace; font-size: .9rem; font-weight: 900; background: linear-gradient(90deg, var(--azul-claro), #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    /* ── SELECTOR CARDS ── */
+    .sel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin: 28px 0; }
+    .sel-card { background: var(--hueso); color: #111; border-left: 4px solid var(--azul); padding: 16px 16px 18px; position: relative; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+    .sel-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,.35); }
+    .sel-card::after { content: ''; position: absolute; bottom: 0; right: 0; width: 40px; height: 40px; background: repeating-conic-gradient(rgba(0,0,0,.06) 0% 25%, transparent 0% 50%); background-size: 8px 8px; }
+    .sel-num { font-family: 'Orbitron', monospace; font-size: .52rem; font-weight: 700; letter-spacing: .2em; color: var(--rojo-oscuro); margin-bottom: 4px; }
+    .sel-selector { font-family: 'Share Tech Mono', monospace; font-size: .9rem; color: var(--azul); font-weight: 700; margin-bottom: 5px; }
+    .sel-nombre { font-family: 'Orbitron', monospace; font-size: .72rem; font-weight: 700; color: #111; margin-bottom: 5px; }
+    .sel-desc { font-size: .82rem; color: #444; line-height: 1.5; font-weight: 300; }
+
+    /* ── TIPS ── */
+    .tip-box { margin: 20px 0; padding: 16px 20px; display: flex; gap: 14px; align-items: flex-start; }
+    .tip-box.tip { background: rgba(40,200,64,.07); border-left: 3px solid #28c840; }
+    .tip-box.warn { background: rgba(254,188,46,.07); border-left: 3px solid #febc2e; }
+    .tip-box.info { background: rgba(38,77,228,.07); border-left: 3px solid var(--azul); }
+    .tip-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+    .tip-content p { font-size: .9rem; color: rgba(240,240,240,.75); line-height: 1.6; font-weight: 300; }
+    .tip-content strong { color: var(--blanco); font-weight: 600; }
+    .tip-title { font-family: 'Orbitron', monospace; font-size: .56rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 5px; }
+    .tip-box.tip .tip-title { color: #28c840; }
+    .tip-box.warn .tip-title { color: #febc2e; }
+    .tip-box.info .tip-title { color: var(--azul-claro); }
+
+    /* ── TABLA ── */
+    .tabla-wrap { overflow-x: auto; margin: 28px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+    thead tr { background: rgba(38,77,228,.12); border-bottom: 2px solid var(--azul); }
+    thead th { font-family: 'Orbitron', monospace; font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; color: var(--blanco); padding: 12px 16px; text-align: left; font-weight: 700; }
+    tbody tr { border-bottom: 1px solid rgba(255,255,255,.05); transition: background .15s; }
+    tbody tr:hover { background: rgba(255,255,255,.03); }
+    tbody td { padding: 10px 16px; color: var(--plateado); font-weight: 300; vertical-align: top; }
+    tbody td:first-child { font-family: 'Share Tech Mono', monospace; font-size: .78rem; color: var(--azul-claro); }
+    tbody td:nth-child(2) { font-family: 'Share Tech Mono', monospace; font-size: .78rem; color: #98c379; }
+
+    /* ── BACK BOTTOM ── */
+    .back-bottom { text-align: center; padding: 40px 20px 20px; position: relative; z-index: 1; background: var(--gris-oscuro); }
+    .back-bottom-btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 32px; background: rgba(38,77,228,.08); border: 1px solid rgba(38,77,228,.5); color: var(--blanco); font-family: 'Orbitron', monospace; font-size: .65rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; text-decoration: none; clip-path: polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%); transition: background .2s, transform .15s; }
+    .back-bottom-btn:hover { background: var(--azul); border-color: var(--azul); transform: translateX(-3px); }
+    .back-bottom-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
+
+    /* ── FOOTER ── */
+    footer { position: relative; z-index: 1; background: #050505; border-top: 1px solid rgba(225,6,0,.3); text-align: center; padding: 30px 20px 40px; }
+    .checkered-bottom { position: absolute; bottom: 0; left: 0; width: 100%; height: 6px; background-image: repeating-conic-gradient(#333 0% 25%, #111 0% 50%); background-size: 12px 12px; }
+    footer p { font-family: 'Rajdhani', sans-serif; font-size: .85rem; color: rgba(255,255,255,.35); line-height: 2; letter-spacing: .08em; }
+    footer span { color: var(--plateado); font-weight: 600; }
+    footer .rojo { color: var(--rojo); }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-right { padding: 20px 20px 50px; }
+      .inspector-card { width: 100%; max-width: 360px; }
+      .hero-left { padding: 60px 28px 30px; }
+      .nav-breadcrumb, .nav-lap { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="track-lines">
+  <div class="track-line"></div><div class="track-line"></div>
+  <div class="track-line"></div><div class="track-line"></div>
+</div>
+
+<!-- NAV -->
+<nav class="nav-back">
+  <a href="index.html" class="back-btn">
+    <svg viewBox="0 0 24 24"><path d="M19 12H5M5 12l7 7M5 12l7-7"/></svg>
+    Portafolio
+  </a>
+  <span class="nav-breadcrumb">
+    Cultura Digital 2 <span class="sep">›</span> IA <span class="sep">›</span>
+    <span class="current">Tarea 04</span>
+  </span>
+  <span class="nav-lap">⚑ TAREA 04 / 06</span>
+</nav>
+
+<!-- ══════════════════════════════════
+     HERO — Panel inspector CSS azul
+══════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-stripe"></div>
+  <div class="hero-num-bg">04</div>
+
+  <!-- Panel izquierdo -->
+  <div class="hero-left">
+    <p class="hero-tag">Cultura Digital 2 · IA</p>
+    <p class="hero-tarea-label">⚑ Tarea 04</p>
+    <h1 class="hero-title">GUÍA<br/>CSS3</h1>
+    <p class="hero-title-accent">Estilo · Diseño · Animación</p>
+    <div class="hero-divider">
+      <div class="hero-divider-line"></div>
+      <div class="hero-divider-dot"></div>
+    </div>
+    <p class="hero-lede">
+      Cascading Style Sheets transforma una página HTML plana en una
+      <strong>experiencia visual impactante</strong>. Aprende propiedades,
+      selectores, Flexbox, Grid y animaciones con ejemplos que puedes
+      aplicar de inmediato en tus proyectos.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">500+</span>
+        <span class="stat-label">Propiedades CSS</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-item">
+        <span class="stat-num">1996</span>
+        <span class="stat-label">Año creación</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-item">
+        <span class="stat-num">CSS3</span>
+        <span class="stat-label">Versión actual</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel derecho: inspector de propiedades -->
+  <div class="hero-right">
+    <div class="inspector-card">
+      <div class="inspector-tabs">
+        <span class="i-tab active">estilos.css</span>
+        <span class="i-tab">variables.css</span>
+        <span class="i-tab">animate.css</span>
+      </div>
+      <div class="inspector-body">
+<span class="ccc">/* Variables del proyecto */</span>
+<span class="csel">:root</span> <span class="cbrace">{</span>
+  <span class="cprop">--color-primario:</span> <span class="color-dot" style="background:#264de4"></span><span class="chex">#264de4</span>;
+  <span class="cprop">--fuente-base:</span>    <span class="cval">'Rajdhani'</span>;
+  <span class="cprop">--radio:</span>          <span class="cnum">8</span><span class="cunit">px</span>;
+<span class="cbrace">}</span>
+
+<span class="csel">.tarjeta</span> <span class="cbrace">{</span>
+  <span class="cprop">background:</span>   <span class="cval">var(--color-primario)</span>;
+  <span class="cprop">border-radius:</span><span class="cval">var(--radio)</span>;
+  <span class="cprop">padding:</span>      <span class="cnum">24</span><span class="cunit">px</span>;
+  <span class="cprop">transition:</span>   <span class="cval">transform .3s ease</span>;
+<span class="cbrace">}</span>
+
+<span class="csel">.tarjeta:hover</span> <span class="cbrace">{</span>
+  <span class="cprop">transform:</span> <span class="cval">translateY(</span><span class="cnum">-6</span><span class="cunit">px</span><span class="cval">)</span>;
+<span class="cbrace">}</span><span class="cursor"></span>
+      </div>
+      <div class="inspector-badge">⚑ CSS3 · W3C Standard · 2011</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     CONTENIDO
+══════════════════════════════════ -->
+<article class="article-body">
+  <div class="article-inner">
+
+    <!-- ¿QUÉ ES CSS? -->
+    <div class="section-header"><h2>¿QUÉ <span>ES CSS?</span></h2></div>
+    <p class="article-text">
+      <strong>CSS (Cascading Style Sheets)</strong> es el lenguaje que controla la
+      <span class="hl">presentación visual</span> de los documentos HTML. Mientras HTML define
+      la estructura, CSS define cómo se ve: colores, tipografías, tamaños, espaciados,
+      animaciones y la distribución de los elementos en pantalla.
+    </p>
+    <p class="article-text">
+      El nombre <strong>"Cascading"</strong> (en cascada) hace referencia a cómo se aplican
+      los estilos: cuando múltiples reglas aplican al mismo elemento, existe un orden de
+      prioridad que determina cuál prevalece. CSS3 es la versión más actual e incorpora
+      animaciones, gradientes, sombras y diseño flexible de forma nativa.
+    </p>
+
+    <div class="pull-quote">
+      <p>CSS no es solo hacer que las cosas se vean bonitas. Es comunicar jerarquía, guiar la atención y crear experiencias.</p>
+      <cite>— W3C · CSS Working Group</cite>
+    </div>
+
+    <!-- CÓMO VINCULAR CSS -->
+    <div class="section-header"><h2>CÓMO <span>VINCULAR CSS</span></h2></div>
+    <p class="article-text">Existen tres formas de aplicar CSS a un documento HTML. La más recomendada es el <span class="hl">archivo externo</span>, ya que separa el contenido del estilo y permite reutilizar los mismos estilos en múltiples páginas.</p>
+
+    <div class="code-block-wrap">
+      <div class="code-block-label">
+        <span>⚑ Las 3 formas de usar CSS</span>
+        <div class="dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></div>
+      </div>
+<pre class="code-block"><span class="ccc">/* ── MÉTODO 1: Archivo externo (RECOMENDADO) ── */</span>
+<span class="ccc">&lt;!-- En el HTML, dentro del &lt;head&gt; --&gt;</span>
+<span class="csel">&lt;link</span> <span class="cprop">rel=</span><span class="cval">"stylesheet"</span> <span class="cprop">href=</span><span class="cval">"estilos.css"</span><span class="csel">/&gt;</span>
+
+<span class="ccc">/* ── MÉTODO 2: CSS interno (dentro del &lt;head&gt;) ── */</span>
+<span class="csel">&lt;style&gt;</span>
+  <span class="csel">body</span> <span class="cbrace">{</span> <span class="cprop">background:</span> <span class="chex">#0a0a0a</span>; <span class="cbrace">}</span>
+<span class="csel">&lt;/style&gt;</span>
+
+<span class="ccc">/* ── MÉTODO 3: CSS en línea (evitar siempre que sea posible) ── */</span>
+<span class="csel">&lt;p</span> <span class="cprop">style=</span><span class="cval">"color: red; font-size: 18px;"</span><span class="csel">&gt;</span>Texto<span class="csel">&lt;/p&gt;</span></pre>
+    </div>
+
+    <!-- SELECTORES -->
+    <div class="section-header"><h2>SELECTORES <span>CSS</span></h2></div>
+    <p class="article-text">Los selectores determinan <span class="hl">a qué elementos HTML</span> se aplican los estilos. Dominarlos es la clave para escribir CSS eficiente y sin repetir código.</p>
+
+    <div class="sel-grid">
+      <div class="sel-card">
+        <p class="sel-num">⚑ SELECTOR 01</p>
+        <p class="sel-selector">elemento</p>
+        <p class="sel-nombre">Selector de etiqueta</p>
+        <p class="sel-desc">Aplica estilos a todas las etiquetas de ese tipo en la página.</p>
+      </div>
+      <div class="sel-card">
+        <p class="sel-num">⚑ SELECTOR 02</p>
+        <p class="sel-selector">.clase</p>
+        <p class="sel-nombre">Selector de clase</p>
+        <p class="sel-desc">Aplica a todos los elementos con ese atributo class. Puede repetirse.</p>
+      </div>
+      <div class="sel-card">
+        <p class="sel-num">⚑ SELECTOR 03</p>
+        <p class="sel-selector">#id</p>
+        <p class="sel-nombre">Selector de ID</p>
+        <p class="sel-desc">Aplica a un único elemento con ese id. Debe ser único en la página.</p>
+      </div>
+      <div class="sel-card">
+        <p class="sel-num">⚑ SELECTOR 04</p>
+        <p class="sel-selector">elemento:hover</p>
+        <p class="sel-nombre">Pseudoclase</p>
+        <p class="sel-desc">Aplica cuando el usuario interactúa: hover, focus, active, first-child...</p>
+      </div>
+      <div class="sel-card">
+        <p class="sel-num">⚑ SELECTOR 05</p>
+        <p class="sel-selector">padre &gt; hijo</p>
+        <p class="sel-nombre">Selector de hijo directo</p>
+        <p class="sel-desc">Solo aplica a los hijos directos del elemento padre, no a los nietos.</p>
+      </div>
+      <div class="sel-card">
+        <p class="sel-num">⚑ SELECTOR 06</p>
+        <p class="sel-selector">*</p>
+        <p class="sel-nombre">Selector universal</p>
+        <p class="sel-desc">Aplica a todos los elementos de la página. Útil para resets de CSS.</p>
+      </div>
+    </div>
+
+    <div class="code-block-wrap">
+      <div class="code-block-label">
+        <span>⚑ Ejemplos de selectores en acción</span>
+        <div class="dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></div>
+      </div>
+<pre class="code-block"><span class="ccc">/* Selector de etiqueta — aplica a todos los h1 */</span>
+<span class="csel">h1</span> <span class="cbrace">{</span>
+  <span class="cprop">font-size:</span>  <span class="cnum">2.5</span><span class="cunit">rem</span>;
+  <span class="cprop">color:</span>      <span class="chex">#264de4</span>;
+<span class="cbrace">}</span>
+
+<span class="ccc">/* Selector de clase — aplica a class="btn" */</span>
+<span class="csel">.btn</span> <span class="cbrace">{</span>
+  <span class="cprop">padding:</span>          <span class="cnum">10</span><span class="cunit">px</span> <span class="cnum">24</span><span class="cunit">px</span>;
+  <span class="cprop">background:</span>       <span class="chex">#264de4</span>;
+  <span class="cprop">color:</span>            <span class="chex">#ffffff</span>;
+  <span class="cprop">border-radius:</span>    <span class="cnum">4</span><span class="cunit">px</span>;
+  <span class="cprop">cursor:</span>           <span class="cval">pointer</span>;
+<span class="cbrace">}</span>
+
+<span class="ccc">/* Pseudoclase hover — al pasar el mouse */</span>
+<span class="csel">.btn:hover</span> <span class="cbrace">{</span>
+  <span class="cprop">background:</span>  <span class="chex">#1a3ab8</span>;
+  <span class="cprop">transform:</span>   <span class="cval">scale(</span><span class="cnum">1.05</span><span class="cval">)</span>;
+<span class="cbrace">}</span>
+
+<span class="ccc">/* Selector de ID — único en la página */</span>
+<span class="csel">#logo</span> <span class="cbrace">{</span>
+  <span class="cprop">width:</span>    <span class="cnum">120</span><span class="cunit">px</span>;
+  <span class="cprop">height:</span>   <span class="cval">auto</span>;
+<span class="cbrace">}</span></pre>
+    </div>
+
+    <!-- PROPIEDADES PRINCIPALES -->
+    <div class="section-header"><h2>PROPIEDADES <span>PRINCIPALES</span></h2></div>
+    <p class="article-text">Estas son las propiedades CSS que usarás en casi todos tus proyectos. Dominarlas es el primer paso para crear interfaces atractivas.</p>
+
+    <div class="prop-grid">
+
+      <div class="prop-card">
+        <div class="prop-header">
+          <span class="prop-preview">color / background</span>
+          <span class="prop-cat">Color</span>
+        </div>
+        <div class="prop-body">
+          <p class="prop-desc"><strong>color</strong> cambia el color del texto. <strong>background-color</strong> el fondo. Se usan nombres, HEX, RGB o HSL.</p>
+          <div class="mini-code"><span class="csel">.caja</span> <span class="cbrace">{</span>
+  <span class="cprop">color:</span>            <span class="chex">#ffffff</span>;
+  <span class="cprop">background-color:</span> <span class="chex">#264de4</span>;
+  <span class="cprop">background:</span> <span class="cval">linear-gradient(</span>
+    <span class="cnum">135</span><span class="cunit">deg</span>, <span class="chex">#264de4</span>, <span class="chex">#5b8def</span><span class="cval">)</span>;
+<span class="cbrace">}</span></div>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-header">
+          <span class="prop-preview">font-*</span>
+          <span class="prop-cat">Tipografía</span>
+        </div>
+        <div class="prop-body">
+          <p class="prop-desc">Controla la <strong>tipografía</strong>: familia, tamaño, peso, interlineado y espaciado entre letras.</p>
+          <div class="mini-code"><span class="csel">p</span> <span class="cbrace">{</span>
+  <span class="cprop">font-family:</span>  <span class="cval">'Rajdhani'</span>, sans-serif;
+  <span class="cprop">font-size:</span>    <span class="cnum">1</span><span class="cunit">rem</span>;
+  <span class="cprop">font-weight:</span>  <span class="cnum">600</span>;
+  <span class="cprop">line-height:</span>  <span class="cnum">1.6</span>;
+  <span class="cprop">letter-spacing:</span> <span class="cnum">.08</span><span class="cunit">em</span>;
+<span class="cbrace">}</span></div>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-header">
+          <span class="prop-preview">margin / padding</span>
+          <span class="prop-cat">Espaciado</span>
+        </div>
+        <div class="prop-body">
+          <p class="prop-desc"><strong>margin</strong> es el espacio exterior al elemento. <strong>padding</strong> es el espacio interior. Ambos afectan el modelo de caja.</p>
+          <div class="mini-code"><span class="csel">.caja</span> <span class="cbrace">{</span>
+  <span class="ccc">/* arriba | derecha | abajo | izq */</span>
+  <span class="cprop">margin:</span>  <span class="cnum">10</span><span class="cunit">px</span> <span class="cnum">20</span><span class="cunit">px</span> <span class="cnum">10</span><span class="cunit">px</span> <span class="cnum">20</span><span class="cunit">px</span>;
+  <span class="cprop">padding:</span> <span class="cnum">16</span><span class="cunit">px</span> <span class="cnum">24</span><span class="cunit">px</span>;
+<span class="cbrace">}</span></div>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-header">
+          <span class="prop-preview">width / height</span>
+          <span class="prop-cat">Dimensiones</span>
+        </div>
+        <div class="prop-body">
+          <p class="prop-desc">Controla el <strong>tamaño</strong> de los elementos. Se usan px, %, vw/vh, rem o auto para que el navegador lo calcule.</p>
+          <div class="mini-code"><span class="csel">.hero</span> <span class="cbrace">{</span>
+  <span class="cprop">width:</span>      <span class="cnum">100</span><span class="cunit">%</span>;
+  <span class="cprop">min-height:</span> <span class="cnum">100</span><span class="cunit">vh</span>;
+  <span class="cprop">max-width:</span>  <span class="cnum">1200</span><span class="cunit">px</span>;
+  <span class="cprop">margin:</span>     <span class="cnum">0</span> <span class="cval">auto</span>;
+<span class="cbrace">}</span></div>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-header">
+          <span class="prop-preview">border / border-radius</span>
+          <span class="prop-cat">Bordes</span>
+        </div>
+        <div class="prop-body">
+          <p class="prop-desc"><strong>border</strong> agrega un borde. <strong>border-radius</strong> redondea las esquinas. Con 50% se obtienen círculos perfectos.</p>
+          <div class="mini-code"><span class="csel">.btn</span> <span class="cbrace">{</span>
+  <span class="cprop">border:</span>        <span class="cnum">2</span><span class="cunit">px</span> <span class="cval">solid</span> <span class="chex">#264de4</span>;
+  <span class="cprop">border-radius:</span> <span class="cnum">8</span><span class="cunit">px</span>;
+<span class="cbrace">}</span>
+<span class="csel">.avatar</span> <span class="cbrace">{</span>
+  <span class="cprop">border-radius:</span> <span class="cnum">50</span><span class="cunit">%</span>;
+<span class="cbrace">}</span></div>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-header">
+          <span class="prop-preview">position</span>
+          <span class="prop-cat">Posicionamiento</span>
+        </div>
+        <div class="prop-body">
+          <p class="prop-desc">Controla cómo se posiciona un elemento: <strong>static</strong> (normal), <strong>relative</strong>, <strong>absolute</strong>, <strong>fixed</strong> o <strong>sticky</strong>.</p>
+          <div class="mini-code"><span class="csel">.nav</span> <span class="cbrace">{</span>
+  <span class="cprop">position:</span> <span class="cval">fixed</span>;
+  <span class="cprop">top:</span>      <span class="cnum">0</span>;
+  <span class="cprop">left:</span>     <span class="cnum">0</span>;
+  <span class="cprop">width:</span>    <span class="cnum">100</span><span class="cunit">%</span>;
+  <span class="cprop">z-index:</span>  <span class="cnum">100</span>;
+<span class="cbrace">}</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FLEXBOX -->
+    <div class="section-header"><h2>FLEXBOX — <span>DISEÑO FLEXIBLE</span></h2></div>
+    <p class="article-text">
+      <strong>Flexbox</strong> es un sistema de diseño unidimensional que facilita
+      alinear y distribuir elementos en una <span class="hl">fila o columna</span>.
+      Es la herramienta más usada para centrar elementos y crear layouts responsivos sin complicaciones.
+    </p>
+
+    <div class="demo-grid">
+      <div class="demo-card">
+        <div class="demo-preview">
+          <span class="demo-label-top">justify-content: center</span>
+          <div class="flex-demo" style="justify-content:center;width:100%;padding:0 20px;">
+            <div class="flex-item">A</div>
+            <div class="flex-item">B</div>
+            <div class="flex-item">C</div>
+          </div>
+        </div>
+        <div class="demo-code"><span class="csel">.contenedor</span> <span class="cbrace">{</span>
+  <span class="cprop">display:</span> <span class="cval">flex</span>;
+  <span class="cprop">justify-content:</span> <span class="cval">center</span>;
+  <span class="cprop">gap:</span> <span class="cnum">8</span><span class="cunit">px</span>;
+<span class="cbrace">}</span></div>
+      </div>
+
+      <div class="demo-card">
+        <div class="demo-preview">
+          <span class="demo-label-top">justify-content: space-between</span>
+          <div class="flex-demo" style="justify-content:space-between;width:100%;padding:0 24px;">
+            <div class="flex-item">1</div>
+            <div class="flex-item">2</div>
+            <div class="flex-item">3</div>
+          </div>
+        </div>
+        <div class="demo-code"><span class="csel">.contenedor</span> <span class="cbrace">{</span>
+  <span class="cprop">display:</span> <span class="cval">flex</span>;
+  <span class="cprop">justify-content:</span> <span class="cval">space-between</span>;
+<span class="cbrace">}</span></div>
+      </div>
+
+      <div class="demo-card">
+        <div class="demo-preview">
+          <span class="demo-label-top">flex-direction: column</span>
+          <div class="flex-demo" style="flex-direction:column;align-items:center;gap:5px;">
+            <div class="flex-item" style="width:80px;height:22px;">Top</div>
+            <div class="flex-item" style="width:80px;height:22px;">Mid</div>
+            <div class="flex-item" style="width:80px;height:22px;">Bot</div>
+          </div>
+        </div>
+        <div class="demo-code"><span class="csel">.contenedor</span> <span class="cbrace">{</span>
+  <span class="cprop">display:</span> <span class="cval">flex</span>;
+  <span class="cprop">flex-direction:</span> <span class="cval">column</span>;
+  <span class="cprop">align-items:</span> <span class="cval">center</span>;
+<span class="cbrace">}</span></div>
+      </div>
+    </div>
+
+    <!-- GRID -->
+    <div class="section-header"><h2>CSS GRID — <span>DISEÑO EN CUADRÍCULA</span></h2></div>
+    <p class="article-text">
+      <strong>CSS Grid</strong> es un sistema de diseño bidimensional que permite controlar
+      filas <span class="hl">y</span> columnas al mismo tiempo. Es ideal para crear layouts
+      complejos de página como portafolios, galerías y dashboards.
+    </p>
+
+    <div class="demo-grid">
+      <div class="demo-card">
+        <div class="demo-preview">
+          <span class="demo-label-top">grid-template-columns: 1fr 1fr</span>
+          <div class="grid-demo" style="width:120px;">
+            <div class="grid-item"></div><div class="grid-item"></div>
+            <div class="grid-item"></div><div class="grid-item"></div>
+          </div>
+        </div>
+        <div class="demo-code"><span class="csel">.grid</span> <span class="cbrace">{</span>
+  <span class="cprop">display:</span> <span class="cval">grid</span>;
+  <span class="cprop">grid-template-columns:</span> <span class="cnum">1</span><span class="cunit">fr</span> <span class="cnum">1</span><span class="cunit">fr</span>;
+  <span class="cprop">gap:</span> <span class="cnum">8</span><span class="cunit">px</span>;
+<span class="cbrace">}</span></div>
+      </div>
+
+      <div class="demo-card">
+        <div class="demo-preview">
+          <span class="demo-label-top">auto-fill · minmax responsivo</span>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:130px;">
+            <div class="grid-item" style="width:auto"></div><div class="grid-item" style="width:auto"></div><div class="grid-item" style="width:auto"></div>
+            <div class="grid-item" style="width:auto;grid-column:span 2;"></div><div class="grid-item" style="width:auto"></div>
+          </div>
+        </div>
+        <div class="demo-code"><span class="csel">.cards</span> <span class="cbrace">{</span>
+  <span class="cprop">display:</span> <span class="cval">grid</span>;
+  <span class="cprop">grid-template-columns:</span>
+    <span class="cval">repeat(auto-fill, minmax(</span><span class="cnum">200</span><span class="cunit">px</span>,<span class="cnum">1</span><span class="cunit">fr</span><span class="cval">))</span>;
+<span class="cbrace">}</span></div>
+      </div>
+
+      <div class="demo-card">
+        <div class="demo-preview">
+          <span class="demo-label-top">grid-column: span 2</span>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;width:130px;">
+            <div class="grid-item" style="width:auto;grid-column:span 2;height:22px;"></div>
+            <div class="grid-item" style="width:auto;height:30px;"></div>
+            <div class="grid-item" style="width:auto;height:30px;"></div>
+          </div>
+        </div>
+        <div class="demo-code"><span class="csel">.header</span> <span class="cbrace">{</span>
+  <span class="cprop">grid-column:</span> <span class="cval">span</span> <span class="cnum">2</span>;
+<span class="cbrace">}</span>
+<span class="ccc">/* Ocupa 2 columnas completas */</span></div>
+      </div>
+    </div>
+
+    <!-- ANIMACIONES -->
+    <div class="section-header"><h2>ANIMACIONES <span>Y TRANSICIONES</span></h2></div>
+    <p class="article-text">
+      CSS3 permite crear <span class="hl">animaciones fluidas</span> sin necesidad de JavaScript.
+      Las <strong>transitions</strong> animan cambios de una propiedad, y los <strong>@keyframes</strong>
+      permiten secuencias de animación completas con múltiples pasos.
+    </p>
+
+    <div class="demo-grid">
+      <div class="demo-card">
+        <div class="demo-preview">
+          <span class="demo-label-top">transition (hover para ver)</span>
+          <div class="trans-box"></div>
+        </div>
+        <div class="demo-code"><span class="csel">.caja</span> <span class="cbrace">{</span>
+  <span class="cprop">transition:</span> <span class="cval">transform .3s ease</span>,
+               <span class="cval">background .3s</span>;
+<span class="cbrace">}</span>
+<span class="csel">.caja:hover</span> <span class="cbrace">{</span>
+  <span class="cprop">transform:</span> <span class="cval">scale(</span><span class="cnum">1.3</span><span class="cval">)</span>;
+<span class="cbrace">}</span></div>
+      </div>
+
+      <div class="demo-card">
+        <div class="demo-preview">
+          <span class="demo-label-top">@keyframes rotate</span>
+          <div class="anim-box"></div>
+        </div>
+        <div class="demo-code"><span class="csel">@keyframes</span> <span class="cval">girar</span> <span class="cbrace">{</span>
+  <span class="cprop">to</span> <span class="cbrace">{</span> <span class="cprop">transform:</span> <span class="cval">rotate(360deg)</span>; <span class="cbrace">}</span>
+<span class="cbrace">}</span>
+<span class="csel">.caja</span> <span class="cbrace">{</span>
+  <span class="cprop">animation:</span> <span class="cval">girar 3s linear infinite</span>;
+<span class="cbrace">}</span></div>
+      </div>
+
+      <div class="demo-card">
+        <div class="demo-preview">
+          <span class="demo-label-top">gradient animado</span>
+          <div class="grad-box"></div>
+        </div>
+        <div class="demo-code"><span class="csel">.gradiente</span> <span class="cbrace">{</span>
+  <span class="cprop">background:</span> <span class="cval">linear-gradient(</span>
+    <span class="cnum">135</span><span class="cunit">deg</span>, <span class="chex">#264de4</span>, <span class="chex">#5b8def</span><span class="cval">)</span>;
+  <span class="cprop">background-size:</span> <span class="cnum">200</span><span class="cunit">%</span>;
+  <span class="cprop">animation:</span> <span class="cval">mover 3s infinite</span>;
+<span class="cbrace">}</span></div>
+      </div>
+    </div>
+
+    <!-- VARIABLES CSS -->
+    <div class="section-header"><h2>VARIABLES <span>CSS (CUSTOM PROPERTIES)</span></h2></div>
+    <p class="article-text">
+      Las variables CSS permiten guardar <span class="hl">valores reutilizables</span> que puedes
+      usar en todo el documento. Si cambias el valor de la variable, el cambio se aplica
+      en todos los lugares donde se usa. Son fundamentales para crear temas y sistemas de diseño.
+    </p>
+
+    <div class="code-block-wrap">
+      <div class="code-block-label">
+        <span>⚑ Variables CSS en un proyecto real</span>
+        <div class="dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></div>
+      </div>
+<pre class="code-block"><span class="ccc">/* Definir variables en :root (alcance global) */</span>
+<span class="csel">:root</span> <span class="cbrace">{</span>
+  <span class="ccc">/* Colores */</span>
+  <span class="cprop">--color-primario:</span>    <span class="color-dot" style="display:inline-block;width:9px;height:9px;background:#264de4;border-radius:2px;margin-right:4px;vertical-align:middle;"></span><span class="chex">#264de4</span>;
+  <span class="cprop">--color-texto:</span>       <span class="chex">#f0f0f0</span>;
+  <span class="cprop">--color-fondo:</span>       <span class="chex">#0a0a0a</span>;
+
+  <span class="ccc">/* Tipografía */</span>
+  <span class="cprop">--fuente-titulo:</span>     <span class="cval">'Orbitron'</span>, monospace;
+  <span class="cprop">--fuente-cuerpo:</span>     <span class="cval">'Rajdhani'</span>, sans-serif;
+  <span class="cprop">--tamaño-base:</span>       <span class="cnum">16</span><span class="cunit">px</span>;
+
+  <span class="ccc">/* Espaciados */</span>
+  <span class="cprop">--espacio-s:</span>  <span class="cnum">8</span><span class="cunit">px</span>;
+  <span class="cprop">--espacio-m:</span>  <span class="cnum">16</span><span class="cunit">px</span>;
+  <span class="cprop">--espacio-l:</span>  <span class="cnum">32</span><span class="cunit">px</span>;
+  <span class="cprop">--radio:</span>      <span class="cnum">4</span><span class="cunit">px</span>;
+<span class="cbrace">}</span>
+
+<span class="ccc">/* Usar las variables con var() */</span>
+<span class="csel">body</span> <span class="cbrace">{</span>
+  <span class="cprop">font-family:</span> <span class="cval">var(--fuente-cuerpo)</span>;
+  <span class="cprop">background:</span>  <span class="cval">var(--color-fondo)</span>;
+  <span class="cprop">color:</span>       <span class="cval">var(--color-texto)</span>;
+<span class="cbrace">}</span>
+
+<span class="csel">.btn</span> <span class="cbrace">{</span>
+  <span class="cprop">background:</span>    <span class="cval">var(--color-primario)</span>;
+  <span class="cprop">padding:</span>       <span class="cval">var(--espacio-s)</span> <span class="cval">var(--espacio-m)</span>;
+  <span class="cprop">border-radius:</span> <span class="cval">var(--radio)</span>;
+<span class="cbrace">}</span></pre>
+    </div>
+
+    <!-- DISEÑO RESPONSIVO -->
+    <div class="section-header"><h2>DISEÑO <span>RESPONSIVO</span></h2></div>
+    <p class="article-text">
+      Un diseño responsivo se adapta a <span class="hl">cualquier tamaño de pantalla</span>:
+      móvil, tablet o desktop. Las <strong>media queries</strong> de CSS permiten aplicar
+      estilos diferentes según el ancho del dispositivo.
+    </p>
+
+    <div class="code-block-wrap">
+      <div class="code-block-label">
+        <span>⚑ Media Queries — diseño responsivo</span>
+        <div class="dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></div>
+      </div>
+<pre class="code-block"><span class="ccc">/* Estilo base: móvil primero (mobile first) */</span>
+<span class="csel">.contenedor</span> <span class="cbrace">{</span>
+  <span class="cprop">display:</span> <span class="cval">flex</span>;
+  <span class="cprop">flex-direction:</span> <span class="cval">column</span>;
+  <span class="cprop">padding:</span> <span class="cnum">16</span><span class="cunit">px</span>;
+<span class="cbrace">}</span>
+
+<span class="ccc">/* Tablet: pantallas de 768px en adelante */</span>
+<span class="csel">@media (min-width: 768px)</span> <span class="cbrace">{</span>
+  <span class="csel">.contenedor</span> <span class="cbrace">{</span>
+    <span class="cprop">flex-direction:</span> <span class="cval">row</span>;
+    <span class="cprop">padding:</span>        <span class="cnum">32</span><span class="cunit">px</span>;
+  <span class="cbrace">}</span>
+<span class="cbrace">}</span>
+
+<span class="ccc">/* Desktop: pantallas de 1200px en adelante */</span>
+<span class="csel">@media (min-width: 1200px)</span> <span class="cbrace">{</span>
+  <span class="csel">.contenedor</span> <span class="cbrace">{</span>
+    <span class="cprop">max-width:</span> <span class="cnum">1100</span><span class="cunit">px</span>;
+    <span class="cprop">margin:</span>    <span class="cnum">0</span> <span class="cval">auto</span>;
+  <span class="cbrace">}</span>
+<span class="cbrace">}</span></pre>
+    </div>
+
+    <!-- TABLA DE PROPIEDADES -->
+    <div class="section-header"><h2>REFERENCIA <span>RÁPIDA</span></h2></div>
+    <div class="tabla-wrap">
+      <table>
+        <thead>
+          <tr><th>Propiedad</th><th>Valor ejemplo</th><th>Descripción</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>color</td><td>#264de4 / red / rgb()</td><td>Color del texto</td></tr>
+          <tr><td>background</td><td>#0a0a0a / linear-gradient()</td><td>Fondo del elemento</td></tr>
+          <tr><td>font-size</td><td>1rem / 16px / 1.2em</td><td>Tamaño de la fuente</td></tr>
+          <tr><td>font-weight</td><td>400 / 700 / bold</td><td>Grosor del texto</td></tr>
+          <tr><td>margin</td><td>10px / 0 auto / 10px 20px</td><td>Espacio exterior</td></tr>
+          <tr><td>padding</td><td>16px / 8px 24px</td><td>Espacio interior</td></tr>
+          <tr><td>display</td><td>flex / grid / block / none</td><td>Tipo de visualización</td></tr>
+          <tr><td>position</td><td>fixed / absolute / relative</td><td>Tipo de posicionamiento</td></tr>
+          <tr><td>border-radius</td><td>4px / 50% / 8px 0</td><td>Redondeo de esquinas</td></tr>
+          <tr><td>box-shadow</td><td>0 4px 20px rgba(0,0,0,.4)</td><td>Sombra del elemento</td></tr>
+          <tr><td>opacity</td><td>0 / 0.5 / 1</td><td>Transparencia del elemento</td></tr>
+          <tr><td>transition</td><td>all .3s ease</td><td>Animación al cambiar propiedades</td></tr>
+          <tr><td>transform</td><td>scale(1.1) / rotate(45deg)</td><td>Transformaciones visuales</td></tr>
+          <tr><td>z-index</td><td>1 / 10 / 100</td><td>Orden de apilamiento vertical</td></tr>
+          <tr><td>overflow</td><td>hidden / scroll / auto</td><td>Comportamiento del contenido desbordado</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- TIPS -->
+    <div class="section-header"><h2>CONSEJOS <span>PARA APRENDER</span></h2></div>
+
+    <div class="tip-box tip">
+      <span class="tip-icon">✅</span>
+      <div class="tip-content">
+        <p class="tip-title">Buena práctica · Mobile First</p>
+        <p><strong>Diseña primero para móvil</strong> y luego expande con media queries hacia pantallas más grandes. Es más fácil agregar que quitar estilos.</p>
+      </div>
+    </div>
+
+    <div class="tip-box warn">
+      <span class="tip-icon">⚠️</span>
+      <div class="tip-content">
+        <p class="tip-title">Cuidado · Especificidad</p>
+        <p>Evita abusar de <code class="ic">!important</code>. Si necesitas usarlo frecuentemente, es señal de que la estructura de tus selectores necesita reorganizarse.</p>
+      </div>
+    </div>
+
+    <div class="tip-box info">
+      <span class="tip-icon">⚑</span>
+      <div class="tip-content">
+        <p class="tip-title">Herramienta · DevTools</p>
+        <p>Presiona <strong>F12</strong> en el navegador y ve a la pestaña <strong>Elements</strong>. Puedes ver y editar el CSS en tiempo real de cualquier página web para experimentar y aprender.</p>
+      </div>
+    </div>
+
+    <div class="tip-box tip">
+      <span class="tip-icon">💡</span>
+      <div class="tip-content">
+        <p class="tip-title">Truco · Reset CSS</p>
+        <p>Siempre inicia tu CSS con <code class="ic">* &#123; box-sizing: border-box; margin: 0; padding: 0; &#125;</code> para eliminar los estilos por defecto del navegador y partir de cero.</p>
+      </div>
+    </div>
+
+  </div>
+</article>
+
+<!-- BOTÓN REGRESAR FINAL -->
+<div class="back-bottom">
+  <a href="index.html" class="back-bottom-btn">
+    <svg viewBox="0 0 24 24"><path d="M19 12H5M5 12l7 7M5 12l7-7"/></svg>
+    ← Volver al Portafolio
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p><span class="rojo">⚑</span> <span>Centro de Bachillerato Tecnológico Industrial y Social 144</span></p>
+  <p>Especialidad: <span>Inteligencia Artificial</span></p>
+  <p>Alumno: <span>Angel de Jesús García Palacios</span></p>
+  <p>Profesor: <span>Jordy Chirino Balcázar</span></p>
+  <div class="checkered-bottom"></div>
+</footer>
+
+</body>
+</html>
